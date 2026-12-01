@@ -1,29 +1,31 @@
-<p align="center"><img src="assets/house-banner.svg" width="920" alt="SOTKAI | DOM 13×9"></p>
+<p align="center"><img src="assets/house-banner.svg" alt="The 13 × 9 m house seen from the entrance" width="920"></p>
 
-# DOM 13×9 — Residential Engineering Explorer
+# House 13×9
 
-[Русская документация](README.md)
+A single-storey house model for Baltiysk in Russia’s Kaliningrad region. The living room and kitchen share a vaulted ceiling, while the other rooms sit below an unheated attic. The roof sections show how the two parts fit together.
 
-DOM 13×9 is a self-contained browser application for exploring a single-storey residential house, its construction systems, utilities and preliminary cost estimate. It is aimed at Russian-speaking users in Russia and the CIS, using metric units, Russian-language drawings and ruble-based estimates. Its baseline scenario is Baltiysk, Kaliningrad Region, Russia; local adaptation is essential elsewhere.
+[Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
 
-## What it includes
+## Open the model
 
-- Interactive 3D model, dimensioned floor plans, walkthrough and construction stages.
-- Foundation, masonry, gable roof (22°), timber details and finishes.
-- Water, sewerage, underfloor heating, ventilation with heat recovery, electrical panels and boiler-room piping.
-- Material quantities, editable cost estimates, planned and actual expenses, work scheduling and deliveries.
-- Printable A3 sheets, CSV estimate export and project file import/export.
+Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. The interface is in Russian. If WebGL is unavailable, the drawings and cost estimate remain accessible.
 
-The model represents a 13 × 9 m foundation footprint (117 m²), a kitchen/living room with a vaulted ceiling, three rooms, two bathrooms and utility spaces. It includes a strip foundation made of precast concrete blocks and 300 mm D500 exterior masonry.
+## Find your way around
 
-## Run locally
+| In the app | What you can do |
+|---|---|
+| **Разделы → Кровля и разрезы** | See the roof framing and sections through the 22° gable roof. |
+| **Разделы → Тёплый пол** | Follow the underfloor heating pipes. The same menu has sheets for ventilation, plumbing and electrical systems. |
+| **Смета** | Change material prices, record purchases and export the estimate as a CSV. Amounts are in rubles. |
+| **План работ** | Follow the construction schedule, material purchases and deliveries. |
+| **Разделы → Комплект на печать** | Print a set of A3 drawings. |
 
-Download and extract the repository, then open `index.html` in a browser. The primary application is bundled with Three.js r128 and does not require a backend. A non-WebGL view is available. To rebuild, run `python3 v18/build.py`; the original output is `v18/dom-13x9.html`.
+The 13 × 9 m dimensions are measured at the outer edges of the foundation. The resulting 117 m² is the foundation footprint. The model uses 300 mm D500 masonry blocks for the exterior walls and precast concrete blocks for the strip foundation.
 
-## Important limitations
+## Before building
 
-This is a preliminary educational and planning model, **not certified construction documentation**. Russian baseline assumptions do not imply compliance throughout the CIS. Local site surveys, load verification, code review, structural and MEP design by qualified professionals are required before construction. Known unresolved model clashes remain in edition 90. Prices and schedules are indicative. No independent engineering certification or full new test run is claimed.
+Edition 90 is a planning model. Construction requires working drawings and site-specific checks of the ground, foundation, loads and building services. Some details are still unresolved, including two lintels that overlap where load-bearing walls meet. The estimate and schedule are approximate.
 
-The project owner's software license has not been selected. See [third-party notices](licenses/README.md) for bundled components.
+## Source and licences
 
-**SOTKAI — Weave the Future**
+Run `python3 v18/build.py` to build `v18/dom-13x9.html` and the test page. The downloadable `index.html` is updated separately. The project code has no licence specified yet. Licence texts for Three.js, Golos Text and Jura are in the [third-party notices](licenses/README.md).
