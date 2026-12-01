@@ -2,7 +2,7 @@
 
 # House 13×9
 
-A single-storey house model for Baltiysk in Russia’s Kaliningrad region. The living room and kitchen share a vaulted ceiling, while the other rooms sit below an unheated attic. The roof sections show how the two parts fit together.
+A single-storey house model for Russia’s Kaliningrad region. The living room and kitchen share a vaulted ceiling, while the other rooms sit below an unheated attic. The roof sections show how the two parts fit together.
 
 [Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
 
