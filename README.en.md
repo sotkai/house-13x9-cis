@@ -44,7 +44,7 @@ The 13 × 9 m dimensions are measured at the outer edges of the foundation. The 
 
 ## Before building
 
-Edition 90 is a planning model. Construction requires working drawings and site-specific checks of the ground, foundation, loads and building services. Some details are still unresolved, including two lintels that overlap where load-bearing walls meet. The estimate and schedule are approximate.
+This version of the model is intended for planning. Construction requires working drawings and site-specific checks of the ground, foundation, loads and building services. Some details are still unresolved, including two lintels that overlap where load-bearing walls meet. The estimate and schedule are approximate.
 
 ## Source and licences
 
