@@ -6,6 +6,26 @@ A single-storey house model for Baltiysk in Russia’s Kaliningrad region. The l
 
 [Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
 
+## Inside the model
+
+**Electrical panel in 3D**
+
+[![Full distribution board and close-up of the top two DIN rails](assets/screenshots/electrical-panel.webp)](assets/screenshots/electrical-panel.webp)
+
+The full cabinet is on the left. The close-up shows the incoming supply equipment and the row of combined residual-current and overcurrent breakers below it. The device labels and wire routes are visible at full size.
+
+**Underfloor heating**
+
+[![Pipe loops, manifold and loop lengths on the floor plan](assets/screenshots/underfloor-heating.webp)](assets/screenshots/underfloor-heating.webp)
+
+All ten loops are shown from above. Follow the pipes from the boiler room through the entrance hall. The list on the right gives the length of each loop, including the runs to and from the manifold.
+
+**Rafter cut detail**
+
+[![Selected roof rafter in the 3D frame and its dimensioned cut sheet](assets/screenshots/rafter-cuts.webp)](assets/screenshots/rafter-cuts.webp)
+
+The yellow rafter sits on the south slope at the west gable. Its cut sheet shows a 5,640 mm blank, a 68° end cut measured from the edge, and a 160 mm seat cut where it rests on the wall plate.
+
 ## Open the model
 
 Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. The interface is in Russian. If WebGL is unavailable, the drawings and cost estimate remain accessible.
