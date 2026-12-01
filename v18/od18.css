@@ -1,0 +1,54 @@
+/* ---------- окна и двери ---------- */
+:root { --od-glass: #d9e9f2; --od-frame: #f7f8f5; --od-edge: #5b636a; --od-blk: #e9e4d8; --od-foam: #f3e7a6; --od-tpo: #3c9a52; --od-tpi: #b3261e; --od-metal: #6b7378; --od-sill: #ffffff; --od-fac: #d6d1c4; --od-pls: #ecebe6; --od-wall: #3b4247; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --od-glass: #1f3a4a; --od-frame: #2a3136; --od-edge: #aab2b7; --od-blk: #3a362d; --od-foam: #5c5222; --od-tpo: #3fae58; --od-tpi: #ff7b72; --od-metal: #aab2b7; --od-sill: #3a4146; --od-fac: #4a463c; --od-pls: #353b3f; --od-wall: #aab2b7; } }
+:root[data-theme="dark"] { --od-glass: #1f3a4a; --od-frame: #2a3136; --od-edge: #aab2b7; --od-blk: #3a362d; --od-foam: #5c5222; --od-tpo: #3fae58; --od-tpi: #ff7b72; --od-metal: #aab2b7; --od-sill: #3a4146; --od-fac: #4a463c; --od-pls: #353b3f; --od-wall: #aab2b7; }
+.od-app .od-card { padding: 10px 10px 12px; }
+.od-app .od-h { margin: 6px 4px 8px; }
+.od-wrap { overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 10px; background: var(--fp-card); margin-bottom: 12px; }
+.od-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.od-wrap svg { display: block; height: auto; margin: 0 auto; max-width: none; }
+.od-svg text { font: 500 9px/1 var(--font-ui); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.od-svg text.h { font-weight: 700; font-size: 11px; fill: var(--muted); }
+.od-svg text.mk { font-weight: 700; font-size: 11px; }
+.od-svg text.ms, .od-svg text.ns { font-size: 8.5px; fill: var(--muted); }
+.od-svg text.nt { font-weight: 600; font-size: 9.5px; }
+.od-svg text.dt { font-size: 8.5px; }
+.od-svg text.pt { font-weight: 700; font-size: 9px; fill: var(--od-edge); }
+.od-svg .op { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.od-svg .fr { fill: var(--od-frame); stroke: var(--od-edge); stroke-width: 1.2; }
+.od-svg .sub { fill: var(--od-frame); stroke: var(--od-edge); stroke-width: .8; }
+.od-svg .imp { fill: var(--od-frame); stroke: var(--od-edge); stroke-width: .9; }
+.od-svg .sa { fill: var(--od-frame); stroke: var(--od-edge); stroke-width: .9; }
+.od-svg .gl { fill: var(--od-glass); stroke: var(--od-edge); stroke-width: .7; }
+.od-svg .sym { fill: none; stroke: var(--od-edge); stroke-width: .9; }
+.od-svg .sym.t { stroke-dasharray: 4 3; }
+.od-svg .hd { fill: var(--od-edge); }
+.od-svg .dl { stroke: var(--muted); stroke-width: .8; fill: none; }
+.od-svg .dbx { fill: var(--od-frame); stroke: var(--od-edge); stroke-width: 1; }
+.od-svg .dbx.o, .od-svg .dlf.o { fill: var(--od-metal); }
+.od-svg .dlf { fill: var(--od-pls); stroke: var(--od-edge); stroke-width: 1; }
+.od-svg .blk { fill: var(--od-blk); stroke: var(--od-edge); stroke-width: 1; }
+.od-svg .hat { fill: url(#odHatch); stroke: none; }
+.od-svg .hl { stroke: var(--od-edge); stroke-width: .5; opacity: .5; }
+.od-svg .fac { fill: var(--od-fac); stroke: var(--od-edge); stroke-width: .7; }
+.od-svg .pls { fill: var(--od-pls); stroke: var(--od-edge); stroke-width: .7; }
+.od-svg .foam { fill: var(--od-foam); stroke: var(--od-edge); stroke-width: .5; }
+.od-svg .tpo { fill: var(--od-tpo); } .od-svg .tpi { fill: var(--od-tpi); }
+.od-svg .drip { fill: none; stroke: var(--od-metal); stroke-width: 2.2; stroke-linejoin: round; }
+.od-svg .sill { fill: var(--od-sill); stroke: var(--od-edge); stroke-width: 1; }
+.od-svg .ld { stroke: var(--muted); stroke-width: .7; fill: none; }
+.od-svg .ldot { fill: var(--muted); }
+/* план с марками */
+.od-svg .pw { fill: var(--od-wall); opacity: .55; } .od-svg .pw.o { opacity: .85; }
+.od-svg .pwin { fill: var(--od-glass); stroke: var(--od-edge); stroke-width: .6; }
+.od-svg .pgap { fill: var(--fp-card); }
+.od-svg .pgl { stroke: var(--od-edge); stroke-width: .7; }
+.od-svg text.rm { font-size: 8.5px; fill: var(--muted); }
+.od-svg text.pmk { font-weight: 700; font-size: 9.5px; fill: var(--ink); paint-order: stroke; stroke: var(--fp-card); stroke-width: 3px; stroke-linejoin: round; }
+.od-svg .pm.w text.pmk { fill: var(--rp-ok, #1f7a4d); }
+@media print {
+  .fp-app { --od-glass: #d9e9f2; --od-frame: #f7f8f5; --od-edge: #5b636a; --od-blk: #e9e4d8; --od-foam: #f3e7a6; --od-tpo: #3c9a52; --od-tpi: #b3261e; --od-metal: #6b7378; --od-sill: #ffffff; --od-fac: #d6d1c4; --od-pls: #ecebe6; --od-wall: #3b4247; }
+  .od-app .od-wrap { overflow: visible; border: 0; break-inside: avoid; }
+  .od-app[data-drawing="draw"] .fp-tables, .od-app[data-drawing="plan"] .fp-tables { display: none; }
+  .od-app[data-drawing="list"] .fp-tables { break-before: auto; }
+}

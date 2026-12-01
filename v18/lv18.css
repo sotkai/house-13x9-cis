@@ -1,0 +1,68 @@
+/* ---------- слаботочный щит ---------- */
+:root { --lv-pp: #3b4a52; --lv-inv: #f5f6f2; --lv-hole: #1d2327; --lv-hoff: #6b777d; --lv-hon: #e2e5df; --lv-sock: #eceee9; --lv-sockh: #1d2327;
+  --lv-cam: #c2410c; --lv-ap: #2563c9; --lv-int: #7c3aed; --lv-lan: #15803d; --lv-up: #0e7490; --lv-opt: #c99a06; --lv-usb: #8a5a2b; --lv-pw: #1d1f21; --lv-cbl: #8d9396; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lv-pp: #0f1417; --lv-inv: #dfe4e6; --lv-hole: #050708; --lv-hoff: #4a5257; --lv-hon: #aab2b7; --lv-sock: #3b4247; --lv-sockh: #0e1113;
+  --lv-cam: #fb8c4a; --lv-ap: #6ea0f5; --lv-int: #b197fc; --lv-lan: #4ade80; --lv-up: #3bc9db; --lv-opt: #f2c94c; --lv-usb: #c98d52; --lv-pw: #c9cfd3; --lv-cbl: #737b80; } }
+:root[data-theme="dark"] { --lv-pp: #0f1417; --lv-inv: #dfe4e6; --lv-hole: #050708; --lv-hoff: #4a5257; --lv-hon: #aab2b7; --lv-sock: #3b4247; --lv-sockh: #0e1113;
+  --lv-cam: #fb8c4a; --lv-ap: #6ea0f5; --lv-int: #b197fc; --lv-lan: #4ade80; --lv-up: #3bc9db; --lv-opt: #f2c94c; --lv-usb: #c98d52; --lv-pw: #c9cfd3; --lv-cbl: #737b80; }
+/* устройства */
+.lv-wsvg .lvd { fill: var(--dn-in); stroke: var(--dn-edge); stroke-width: 1; }
+.lv-wsvg .lvd.sw, .lv-wsvg .lvd.rt { fill: var(--dn-qf); }
+.lv-wsvg .lvd.ha, .lv-wsvg .lvd.zb { fill: var(--dn-qfd); }
+.lv-wsvg .lvd.ups { fill: var(--dn-rcd); }
+.lv-wsvg .lvd.pp, .lv-wsvg .lvd.pdu { fill: var(--lv-pp); stroke: var(--lv-pp); }
+.lv-wsvg .lvd.xs { fill: var(--el-box); stroke: var(--muted); }
+.lv-wsvg .lvp { fill: var(--lv-hole); stroke: var(--lv-hoff); stroke-width: .8; }
+.lv-wsvg .lvp.on { stroke: var(--lv-hon); }
+.lv-wsvg .lvp.opt { fill: var(--lv-opt); stroke: none; }
+.lv-wsvg .lvso { fill: var(--lv-sock); stroke: var(--muted); stroke-width: .8; }
+.lv-wsvg .lvsh { fill: var(--lv-sockh); }
+.lv-wsvg .lvgnd { fill: var(--el-box); stroke: var(--w-peg); stroke-width: 1.6; }
+.lv-wsvg .lvgl { fill: none; stroke: var(--w-peg); stroke-width: 1.4; stroke-linecap: round; }
+.lv-wsvg text.lvl { font-weight: 700; font-size: 8.5px; }
+.lv-wsvg text.lvs { font-size: 7.5px; fill: var(--muted); }
+.lv-wsvg text.lvs.b { font-weight: 700; fill: var(--ink); }
+.lv-wsvg text.lvn { font-size: 6.5px; font-weight: 600; fill: var(--muted); }
+.lv-wsvg text.inv { fill: var(--lv-inv); }
+.lv-wsvg text.lvs.inv, .lv-wsvg text.lvn.inv { fill: var(--lv-inv); opacity: .8; }
+.lv-wsvg text.lvtg { font-size: 8px; }
+/* провода: кабели из дома, патч-корды по назначению, оптика, USB, питание, PE */
+.lv-wsvg .wh.cbl, .lv-wsvg .wh.core { stroke-width: 6.4; }
+.lv-wsvg .wr.cbl, .lv-wsvg .wr.core { stroke: var(--lv-cbl); stroke-width: 3.4; }
+.lv-wsvg .wr.pc { stroke-width: 2.4; }
+.lv-wsvg .wr.dc { stroke: var(--lv-cam); } .lv-wsvg .wr.da { stroke: var(--lv-ap); } .lv-wsvg .wr.di { stroke: var(--lv-int); }
+.lv-wsvg .wr.dl { stroke: var(--lv-lan); } .lv-wsvg .wr.du { stroke: var(--lv-up); }
+.lv-wsvg .wr.opt { stroke: var(--lv-opt); stroke-width: 2.2; }
+.lv-wsvg .wr.usb { stroke: var(--lv-usb); stroke-width: 2; }
+.lv-wsvg .wr.pw { stroke: var(--lv-pw); stroke-width: 2; }
+.lv-wsvg .wh.cab24 { stroke-width: 8.4; } .lv-wsvg .wr.cab24 { stroke: var(--el-cab); stroke-width: 5; }
+.lv-wsvg .wr.lpe { stroke: var(--w-peg); stroke-width: 2.6; } .lv-wsvg .wh.lpe { stroke-width: 5.8; }
+.lv-wsvg .wr.pey { stroke-width: 2.6; }
+/* выбор */
+.lv-wsvg .lvd.sel { stroke: var(--el-sel); stroke-width: 2.4; }
+.lv-wsvg .lvhl { fill: none; stroke: var(--el-sel); stroke-width: 1.8; }
+@media (hover: hover) { .lv-wsvg g[data-k^="d:"]:hover > .lvd { stroke: var(--el-sel); } }
+.fp-legend .lg.lv-w { width: 20px; height: 3px; border: 0; border-radius: 2px; background: var(--lv-up); }
+.fp-legend .lg.lv-w.dc { background: var(--lv-cam); } .fp-legend .lg.lv-w.da { background: var(--lv-ap); } .fp-legend .lg.lv-w.di { background: var(--lv-int); }
+.fp-legend .lg.lv-w.dl { background: var(--lv-lan); } .fp-legend .lg.lv-w.opt { background: var(--lv-opt); } .fp-legend .lg.lv-w.pw { background: var(--lv-pw); }
+.fp-legend .lg.lv-w.cbl { height: 4px; background: var(--lv-cbl); } .fp-legend .lg.lv-w.usb { background: var(--lv-usb); }
+/* сборка: что где стоит */
+.lv-rack { box-sizing: border-box; display: grid; gap: 3px; max-width: 640px; margin: 8px 0 0; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fp-room); break-inside: avoid; }
+.lv-u { display: grid; grid-template-columns: 82px minmax(0, 1fr); column-gap: 10px; padding: 7px 10px; border: 1px solid var(--dn-edge); border-radius: 4px; background: var(--dn-in); font-size: 13px; line-height: 1.35;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lv-u b { font-weight: 650; min-width: 0; }
+.lv-un { grid-row: span 2; align-self: center; font: 700 12px/1.25 var(--font-ui); color: var(--muted); white-space: nowrap; }
+.lv-us { grid-column: 2; color: var(--muted); font-size: 12px; min-width: 0; }
+.lv-u.lv-out { max-width: 640px; margin: 8px 0 12px; border-style: dashed; background: transparent; box-sizing: border-box; }
+@media (max-width: 700px) { .lv-u { grid-template-columns: 76px minmax(0, 1fr); column-gap: 8px; padding: 6px 8px; } }
+@media print {
+  .fp-app { --lv-pp: #3b4a52; --lv-inv: #f5f6f2; --lv-hole: #1d2327; --lv-hoff: #6b777d; --lv-hon: #e2e5df; --lv-sock: #eceee9; --lv-sockh: #1d2327;
+    --lv-cam: #c2410c; --lv-ap: #2563c9; --lv-int: #7c3aed; --lv-lan: #15803d; --lv-up: #0e7490; --lv-opt: #c99a06; --lv-usb: #8a5a2b; --lv-pw: #1d1f21; --lv-cbl: #8d9396; }
+  .lv-wsvg .lvd.sel { stroke: var(--dn-edge); stroke-width: 1; }
+  .lv-wsvg .lvd.pp.sel, .lv-wsvg .lvd.pdu.sel { stroke: var(--lv-pp); }
+  .lv-app #lvWireCard:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 8mm; align-items: start; break-inside: avoid; }
+  .lv-app #lvWireCard .el-wire { grid-row: 1 / span 2; }
+  .lv-app #lvWireCard .fp-legend { flex-direction: column; align-items: flex-start; gap: 5px; padding: 0; font-size: 11px; }
+  .lv-app #lvWireCard .fp-caption { padding: 4mm 0 0; font-size: 11px; }
+  .lv-u { break-inside: avoid; }
+}

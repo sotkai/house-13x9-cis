@@ -1,0 +1,132 @@
+/* ---------- чертежи фундамента и пола ---------- */
+:root {
+  --fd-sand: #f1e4bf; --fd-sand-d: #b99a52; --fd-grv: #9a9a92; --fd-geo: #3f8a52; --fd-wp: #2b2b2b; --fd-film: #3a6c9c;
+  --fd-st: #c8641c; --fd-dr: #2f8a4a; --fd-earth: #8a6a12; --fd-cell: #f5efdf; --fd-strip: #c7c9c2; --fd-house: #eceee9;
+  --fd-blind: #d9dbd5; --fd-blind-l: #b6b9b1; --fd-porch: #c9c6bd; --fd-damp: #f2c94c; --fd-ufh: #d23b2a; --fd-gofr: #f7d9a8;
+  --fd-k: #8b5a2b; --fd-w: #1f6fd1; --fd-e: #c62f2f; --fd-h: #d4572a; --fd-plast: #8f8a80;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fd-sand: #5a5034; --fd-sand-d: #a08a50; --fd-grv: #6b6c66; --fd-geo: #6cc082; --fd-wp: #e8e6e1; --fd-film: #7fb2e6;
+    --fd-st: #f0954f; --fd-dr: #6cc082; --fd-earth: #d4b252; --fd-cell: #2e2c25; --fd-strip: #52575a; --fd-house: #23292d;
+    --fd-blind: #3b3f41; --fd-blind-l: #5b6064; --fd-porch: #4c4b47; --fd-damp: #b8962f; --fd-ufh: #ff7b6b; --fd-gofr: #6d5a3a;
+    --fd-k: #d29a63; --fd-w: #6aa8f0; --fd-e: #ff7b72; --fd-h: #f29470; --fd-plast: #9a958c;
+  }
+}
+:root[data-theme="dark"] {
+  --fd-sand: #5a5034; --fd-sand-d: #a08a50; --fd-grv: #6b6c66; --fd-geo: #6cc082; --fd-wp: #e8e6e1; --fd-film: #7fb2e6;
+  --fd-st: #f0954f; --fd-dr: #6cc082; --fd-earth: #d4b252; --fd-cell: #2e2c25; --fd-strip: #52575a; --fd-house: #23292d;
+  --fd-blind: #3b3f41; --fd-blind-l: #5b6064; --fd-porch: #4c4b47; --fd-damp: #b8962f; --fd-ufh: #ff7b6b; --fd-gofr: #6d5a3a;
+  --fd-k: #d29a63; --fd-w: #6aa8f0; --fd-e: #ff7b72; --fd-h: #f29470; --fd-plast: #9a958c;
+}
+/* узоры: свои для листа фундамента, свои для разрезов кровли */
+.fd-svg .pt-gr, .rp-svg .pt-gr { fill: var(--rp-gr); } .fd-svg .pt-grl, .rp-svg .pt-grl { stroke: var(--rp-gr-l); }
+.fd-svg .pt-wl { fill: var(--rp-wall); } .fd-svg .pt-wll { stroke: var(--rp-wall-l); }
+.fd-svg .pt-eps { fill: var(--rp-eps); } .fd-svg .pt-epsd { fill: var(--rp-eps-d); }
+.fd-svg .pt-ins { fill: var(--rp-ins); } .fd-svg .pt-insl { stroke: var(--rp-ins-l); }
+.fd-svg .pt-sand, .rp-svg .pt-sand { fill: var(--fd-sand); } .fd-svg .pt-sandd, .rp-svg .pt-sandd { fill: var(--fd-sand-d); }
+.fd-svg .pt-grv, .rp-svg .pt-grv { fill: none; stroke: var(--fd-grv); stroke-width: 2px; }
+.fd-svg .pt-bl { fill: var(--fd-blind); } .fd-svg .pt-bll { stroke: var(--fd-blind-l); stroke-width: 6px; }
+.fd-svg .gr { fill: url(#fdGr); } .rp-svg .gr { fill: url(#rpGr); }
+.fd-svg .wl { fill: url(#fdWl); stroke: var(--rp-wall-l); } .fd-svg .wl.ghost { fill: var(--rp-wall); fill-opacity: .55; stroke: none; }
+.fd-svg .eps { fill: url(#fdEps); stroke: var(--rp-eps-d); }
+.fd-svg .sand { fill: url(#fdSand); stroke: none; } .rp-svg .sand { fill: url(#rpSand); stroke: none; }
+.fd-svg .grv { fill: url(#fdGrv); stroke: none; } .rp-svg .grv { fill: url(#rpGrv); stroke: none; }
+.fd-svg .cc { fill: var(--rp-conc); stroke: var(--rp-wall-l); } .fd-svg .cc.rc, .rp-svg .cc.rc { fill: var(--rp-wall-l); }
+.fd-svg .cc.prep, .rp-svg .cc.prep { fill: var(--rp-fbs); } .fd-svg .cc.blind, .rp-svg .cc.blind { fill: var(--rp-conc); }
+.fd-svg .cc.porchc { fill: var(--rp-conc); }
+.fd-svg .fbs { fill: var(--rp-fbs); stroke: var(--rp-wall-l); }
+.fd-svg .scr { fill: var(--rp-scr); stroke: none; } .fd-svg .fin { fill: var(--rp-fin); stroke: none; } .fd-svg .fin.lam, .rp-svg .fin.lam { fill: var(--rp-wood); }
+.fd-svg .plast, .rp-svg .plast { fill: var(--fd-plast); stroke: none; }
+.fd-svg .wp, .rp-svg .wp { fill: none; stroke: var(--fd-wp); }
+.fd-svg .film, .rp-svg .film { fill: none; stroke: var(--fd-film); }
+.fd-svg .geo, .rp-svg .geo { fill: none; stroke: var(--fd-geo); }
+.fd-svg .memb { fill: none; stroke: var(--fd-wp); }
+.fd-svg .flash { fill: none; stroke: var(--ink); }
+.fd-svg rect.flash { fill: var(--muted); stroke: none; }
+.fd-svg .damp { fill: var(--fd-damp); stroke: none; }
+.fd-svg .ufh { fill: var(--fd-ufh); stroke: var(--fp-stage); }
+.fd-svg .gofr { fill: var(--fd-gofr); stroke: var(--rp-wood-e); } .fd-svg .hpipe { fill: var(--fd-ufh); stroke: none; }
+.fd-svg .pipe { fill: var(--fp-stage); } .fd-svg .pipe.st { stroke: var(--fd-st); stroke-width: 14px; } .fd-svg .pipe.dr { stroke: var(--fd-dr); stroke-width: 12px; stroke-dasharray: 18 10; }
+.fd-svg .door { fill: var(--rp-wood); stroke: var(--rp-wood-e); }
+.fd-svg .gapf { fill: var(--fd-damp); stroke: none; }
+.fd-svg .brk { fill: none; stroke: var(--muted); }
+.fd-svg .elm { fill: var(--ink); } .fd-svg .elm-l { stroke: var(--ink); }
+.fd-svg .ln.joint { stroke: var(--rp-wall-l); } .fd-svg .ln.lead { stroke: var(--muted); } .fd-svg .ln.arw { stroke: var(--ink); fill: none; }
+.fd-svg .t.el { font-weight: 600; fill: var(--ink); }
+.fd-svg .t.pie { font-weight: 500; fill: var(--ink); } .fd-svg .t.pie.b { font-weight: 700; }
+/* план */
+.fd-svg .house { fill: var(--fd-house); stroke: none; }
+.fd-svg .cell { fill: var(--fd-cell); stroke: none; }
+.fd-svg .strip { fill: var(--fd-strip); stroke: var(--rp-wall-l); }
+.fd-svg .ln.beltl { stroke: var(--ink); fill: none; }
+.fd-svg .ln.diag { stroke: var(--muted); }
+.fd-svg .ln.slv { stroke-linecap: round; } .fd-svg .ln.slv.k, .fd-svg .ln.util.k { stroke: var(--fd-k); } .fd-svg .ln.slv.w, .fd-svg .ln.util.w { stroke: var(--fd-w); }
+.fd-svg .ln.slv.e, .fd-svg .ln.util.e { stroke: var(--fd-e); } .fd-svg .ln.slv.h, .fd-svg .ln.util.h { stroke: var(--fd-h); }
+.fd-svg .tag { fill: var(--ink); stroke: var(--fp-stage); } .fd-svg .tag.k { fill: var(--fd-k); } .fd-svg .tag.w { fill: var(--fd-w); } .fd-svg .tag.e { fill: var(--fd-e); } .fd-svg .tag.h { fill: var(--fd-h); }
+.fd-svg .t.tagt { fill: var(--fp-stage); stroke: none; font-weight: 700; }
+.fd-svg .blindp { fill: url(#fdBl); stroke: var(--fd-blind-l); }
+.fd-svg .ln.bjoint { stroke: var(--fd-blind-l); }
+.fd-svg .porchp { fill: var(--fd-porch); stroke: var(--rp-wall-l); } .fd-svg .porchp.step { fill: var(--rp-conc); }
+.fd-svg .stl { fill: none; stroke: var(--fd-st); stroke-linejoin: round; } .fd-svg .ln.stla { stroke: var(--fd-st); }
+.fd-svg .drl { fill: none; stroke: var(--fd-dr); stroke-linejoin: round; }
+.fd-svg .earthl { fill: none; stroke: var(--fd-earth); stroke-linecap: round; }
+.fd-svg .inlet { fill: var(--fp-stage); stroke: var(--fd-st); }
+.fd-svg .well { fill: var(--fp-stage); stroke: var(--fd-st); } .fd-svg .well.dr { stroke: var(--fd-dr); }
+.fd-svg .dpp { fill: var(--fp-stage); stroke: var(--rp-gut); }
+.fd-svg .rod { fill: var(--fd-earth); stroke: var(--fp-stage); }
+.fd-svg .t.st { fill: var(--fd-st); } .fd-svg .t.dr { fill: var(--fd-dr); } .fd-svg .t.earth { fill: var(--fd-earth); }
+.fd-svg .t.net.k { fill: var(--fd-k); } .fd-svg .t.net.w { fill: var(--fd-w); } .fd-svg .t.net.e { fill: var(--fd-e); }
+/* легенда */
+.fp-legend .lg.sw.fbs, .fp-legend .lg.sw.strip { background: var(--rp-fbs); } .fp-legend .lg.sw.cell { background: var(--fd-cell); }
+.fp-legend .lg.sw.sand { background: radial-gradient(circle, var(--fd-sand-d) 1px, var(--fd-sand) 1.5px) 0 0 / 5px 5px; }
+.fp-legend .lg.sw.gr { background: repeating-linear-gradient(45deg, var(--rp-gr) 0 4px, var(--rp-gr-l) 4px 5px); }
+.fp-legend .lg.sw.blindp { background: repeating-linear-gradient(45deg, var(--fd-blind) 0 5px, var(--fd-blind-l) 5px 6px); }
+.fp-legend .lg.sw.porchp { background: var(--fd-porch); }
+.fp-legend .lg.wp { border-top: 3px solid var(--fd-wp); } .fp-legend .lg.beltl { border-top: 2px dashed var(--ink); }
+.fp-legend .lg.slv { border-top: 4px solid; border-radius: 2px; } .fp-legend .lg.slv.k { border-color: var(--fd-k); } .fp-legend .lg.slv.w { border-color: var(--fd-w); }
+.fp-legend .lg.slv.e { border-color: var(--fd-e); } .fp-legend .lg.slv.h { border-color: var(--fd-h); }
+.fp-legend .lg.stl { border-top: 3px solid var(--fd-st); } .fp-legend .lg.drl { border-top: 3px dashed var(--fd-dr); } .fp-legend .lg.earthl { border-top: 3px dotted var(--fd-earth); }
+/* исходные данные и списки */
+.fd-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; margin: 8px 0 14px; align-items: end; }
+.fd-form .fp-sel.wide { display: grid; gap: 4px; } .fd-form .fp-sel.wide select { width: 100%; }
+.fd-form .inp label { display: grid; font-size: 13px; color: var(--ink); } .fd-form .inp label span { color: var(--muted); font-size: 12px; }
+.fd-form .inp { display: grid; gap: 6px; }
+.fd-form .step { display: flex; align-items: center; gap: 6px; } .fd-form .step input { width: 88px; text-align: center; }
+.fp-app .warn { background: var(--fp-card); border-left: 3px solid var(--rp-bad); padding: 8px 10px; border-radius: 6px; }
+.fd-checks { list-style: none; padding: 0; margin: 6px 0 12px; } .fd-checks li { margin: 4px 0; }
+.fd-steps { padding-left: 22px; margin: 6px 0 14px; } .fd-steps li { margin: 6px 0; } .fd-steps li b { display: block; } .fd-steps li span { color: var(--muted); }
+.fp-app[data-drawing="n1"] .fp-stage, .fp-app[data-drawing="n2"] .fp-stage, .fp-app[data-drawing="n3"] .fp-stage { height: min(68vh, 720px); }
+@media (max-width: 560px) {
+  .fp-app[data-drawing="n1"] .fp-stage, .fp-app[data-drawing="n2"] .fp-stage, .fp-app[data-drawing="n3"] .fp-stage { height: 62vh; }
+}
+@media print {
+  .fp-app {
+    --fd-sand: #f1e4bf; --fd-sand-d: #b99a52; --fd-grv: #9a9a92; --fd-geo: #3f8a52; --fd-wp: #2b2b2b; --fd-film: #3a6c9c;
+    --fd-st: #c8641c; --fd-dr: #2f8a4a; --fd-earth: #8a6a12; --fd-cell: #f5efdf; --fd-strip: #c7c9c2; --fd-house: #eceee9;
+    --fd-blind: #d9dbd5; --fd-blind-l: #b6b9b1; --fd-porch: #c9c6bd; --fd-damp: #f2c94c; --fd-ufh: #d23b2a; --fd-gofr: #f7d9a8;
+    --fd-k: #8b5a2b; --fd-w: #1f6fd1; --fd-e: #c62f2f; --fd-h: #d4572a; --fd-plast: #8f8a80;
+  }
+  .fd-form .step button { display: none; }
+}
+.fp-app.rp-nosvg #fdStage, .fp-app.rp-nosvg #fdLegend, .fp-app.rp-nosvg #fdCaption, .fp-app.rp-nosvg #fdDims { display: none; }
+.fd-form .fp-sel.wide span { display: block; } .fd-form .fp-sel.wide select { max-width: none; }
+@media (max-width: 560px) {
+  .fp-app[data-drawing="n2"] .fp-stage, .fp-app[data-drawing="n3"] .fp-stage { height: 46vh; }
+}
+.fd-form .step { justify-self: start; }
+
+/* уровни пола */
+:root { --lv-til: #dbe5ea; --lv-lam: #eedbb6; --lv-edge: #a9b2b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lv-til: #26353d; --lv-lam: #4a3c27; --lv-edge: #56636a; } }
+:root[data-theme="dark"] { --lv-til: #26353d; --lv-lam: #4a3c27; --lv-edge: #56636a; }
+.fd-svg .lvr.til { fill: var(--lv-til); stroke: var(--lv-edge); } .fd-svg .lvr.lam { fill: var(--lv-lam); stroke: var(--lv-edge); }
+.fd-svg .wl.lvw { fill: var(--rp-wall); stroke: var(--rp-wall-l); } .fd-svg .wl.lvw.part { fill: var(--rp-wall); }
+.fd-svg .lvop { fill: var(--fp-room); stroke: none; } .fd-svg .lvop.out { fill: var(--fp-room); }
+.fd-svg .ln.lvj { stroke: var(--fd-damp); }
+.fd-svg .lvf { fill: none; stroke: var(--fd-w); } .fd-svg .lvk { fill: none; stroke: var(--fd-w); opacity: .7; } .fd-svg .lvtrap { fill: var(--fd-w); stroke: none; }
+.fd-svg .t.w { fill: var(--fd-w); } .fd-svg .t.b { font-weight: 700; }
+.fp-legend .lg.sw.lvt { background: var(--lv-til); } .fp-legend .lg.sw.lvl { background: var(--lv-lam); }
+.fp-legend .lg.lvjl { border-top: 3px dashed var(--fd-damp); width: 18px; height: 0; } .fp-legend .lg.lvfl { width: 12px; height: 12px; border: 1.5px dashed var(--fd-w); border-radius: 50%; }
+@media print { .fp-app { --lv-til: #dbe5ea; --lv-lam: #eedbb6; --lv-edge: #a9b2b5; } }
+.fd-svg .rb, .rp-svg .rb { fill: var(--rp-bad); stroke: none; }

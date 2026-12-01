@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title"><title id="title">SOTKAI DOM 13×9 — Residential Engineering Explorer</title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#458f7a" stroke-opacity=".13"/></pattern></defs>
+<rect width="1000" height="330" rx="14" fill="#080f0e"/><rect x="1" y="1" width="998" height="328" rx="14" fill="url(#grid)" stroke="#28423a"/>
+<g transform="translate(66 56) rotate(45) scale(.46)" stroke-linecap="round" fill="none" stroke-width="10"><path d="M-26 -39 V39" stroke="#458f7a"/><path d="M0 -39 V39" stroke="#458f7a"/><path d="M26 -39 V39" stroke="#458f7a"/><path d="M-39 -26 H39" stroke="#a4efd7"/><path d="M-39 0 H39" stroke="#a4efd7"/><path d="M-39 26 H39" stroke="#a4efd7"/><path d="M-26 -34 V-18" stroke="#080f0e" stroke-width="16"/><path d="M-26 -36 V-16" stroke="#458f7a"/><path d="M0 -8 V8" stroke="#080f0e" stroke-width="16"/><path d="M0 -10 V10" stroke="#458f7a"/><path d="M26 18 V34" stroke="#080f0e" stroke-width="16"/><path d="M26 16 V36" stroke="#458f7a"/><path d="M-26 18 V34" stroke="#080f0e" stroke-width="16"/><path d="M-26 16 V36" stroke="#458f7a"/><path d="M26 -34 V-18" stroke="#080f0e" stroke-width="16"/><path d="M26 -36 V-16" stroke="#458f7a"/></g>
+<g font-family="DejaVu Sans, Arial, sans-serif"><text x="105" y="66" fill="#e5f5ec" font-size="26" font-weight="bold" letter-spacing="4">SOTK<tspan fill="#a4efd7">AI</tspan></text>
+<text x="48" y="154" fill="#e5f5ec" font-size="65" font-weight="bold" letter-spacing="2">DOM <tspan fill="#a4efd7">13×9</tspan></text>
+<text x="52" y="190" fill="#a4efd7" font-size="19" letter-spacing=".8">RESIDENTIAL ENGINEERING EXPLORER</text>
+<path d="M52 215H480" stroke="#458f7a" stroke-width="1"/>
+<text x="52" y="246" fill="#c0d8cd" font-size="17">3D MODEL  /  DESIGN  /  COST PLANNING</text>
+<text x="52" y="286" fill="#a4efd7" font-size="14" letter-spacing="2">CIS REGION  ·  EDITION 90</text></g>
+<!-- Decorative schematic, not a measured drawing -->
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(566 35)">
+<path d="M32 119 223 41 385 119 194 198Z M32 119V201L194 277V198 M194 277 385 201V119" stroke="#458f7a" stroke-width="2" opacity=".7"/>
+<path d="M32 119 112 44 303 -34 385 119 M112 44 194 198 M112 44 303 -34" transform="translate(0 36)" stroke="#a4efd7" stroke-width="2.7"/>
+<path d="M32 155 223 77 385 155 M194 234 385 155 M32 155 194 234 M32 155V201 M194 234V277 M385 155V201" stroke="#a4efd7" stroke-width="1.6"/>
+<path d="M79 190v36l38 18v-36z M245 230l42 -17v-39l-42 17z M319 199l40 -16v-39l-40 17z" stroke="#a4efd7" stroke-width="1.5" opacity=".85"/>
+</g></svg>

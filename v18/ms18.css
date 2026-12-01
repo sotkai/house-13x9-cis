@@ -1,0 +1,112 @@
+/* ---------- кладка: порядовка ---------- */
+:root { --ms-blk: #ece7dc; --ms-blk-e: #a39b8b; --ms-cut: #f2c178; --ms-strip: #f7dfb4; --ms-lint: #b7bab4; --ms-op: #ffffff; --ms-reb: #c4342b; --ms-sky: #ffffff; --ms-sl: #e0473c; --ms-part: #e3e6ea; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ms-blk: #4a463f; --ms-blk-e: #8a8374; --ms-cut: #9a7232; --ms-strip: #6e5a35; --ms-lint: #5e625f; --ms-op: #14191c; --ms-reb: #ff7b72; --ms-sky: #14191c; --ms-sl: #ff6b5e; --ms-part: #3a4046; }
+}
+:root[data-theme="dark"] { --ms-blk: #4a463f; --ms-blk-e: #8a8374; --ms-cut: #9a7232; --ms-strip: #6e5a35; --ms-lint: #5e625f; --ms-op: #14191c; --ms-reb: #ff7b72; --ms-sky: #14191c; --ms-sl: #ff6b5e; --ms-part: #3a4046; }
+.ms-svg .house { fill: var(--fp-room); stroke: none; }
+.ms-svg .blk { fill: var(--ms-blk); stroke: var(--ms-blk-e); }
+.ms-svg .blk.cut { fill: var(--ms-cut); }
+.ms-svg .blk.strip { fill: var(--ms-strip); }
+.ms-svg .lint, .ms-svg .belt { fill: var(--ms-lint); stroke: var(--ms-blk-e); }
+.ms-svg .pad { fill: var(--ms-lint); stroke: var(--ms-blk-e); }
+.ms-svg .op { fill: var(--ms-op); stroke: var(--ms-blk-e); }
+.ms-svg .ln { fill: none; stroke: var(--ink); }
+.ms-svg .ln.opx { stroke: var(--ms-blk-e); }
+.ms-svg .ln.rebar { stroke: var(--ms-reb); }
+.ms-svg .ln.slope { stroke: var(--ink); }
+.ms-svg .ln.elm-l { stroke: var(--muted); }
+.ms-svg .sky { fill: var(--ms-sky); fill-rule: evenodd; stroke: none; }
+.ms-svg .sliver { fill: var(--ms-sl); stroke: var(--ms-sl); }
+.ms-svg .tie { fill: var(--ink); stroke: none; }
+.ms-svg .t.pl { font-weight: 600; fill: var(--ink); }
+.ms-svg .t.el { font-weight: 600; fill: var(--muted); }
+.ms-svg .t.opn { font-weight: 700; fill: var(--ink); }
+.ms-svg .t.lt { font-weight: 600; fill: var(--ink); }
+.fp-legend .lg.sw.blk { background: var(--ms-blk); } .fp-legend .lg.sw.cut { background: var(--ms-cut); } .fp-legend .lg.sw.strip { background: var(--ms-strip); }
+.fp-legend .lg.sw.lint { background: var(--ms-lint); } .fp-legend .lg.sw.sliver { background: var(--ms-sl); } .fp-legend .lg.sw.tie { background: var(--ink); height: 4px; }
+.fp-legend .lg.rebarl { border-top: 2px dashed var(--ms-reb); } .fp-legend .lg.stirl { border-top: 2px solid var(--ms-reb); width: 14px; }
+.ms-svg .ln.stir, .ms-svg .ln.bar10 { stroke: var(--ms-reb); } .ms-svg .ln.stir { stroke-opacity: .55; } .ms-svg .ln.stir.op { stroke-opacity: 1; }
+.ms-node { margin: 8px 0 16px; } .ms-node svg { display: block; width: 100%; max-width: 560px; height: auto; }
+.ms-node .nd-eps { fill: var(--rp-eps); stroke: var(--rp-eps-d); stroke-width: 2; }
+.ms-node .nd-lint, .ms-node .nd-conc { fill: var(--ms-lint); stroke: var(--ms-blk-e); stroke-width: 2; }
+.ms-node .nd-blk { fill: var(--ms-blk); stroke: var(--ms-blk-e); stroke-width: 2; }
+.ms-node .nd-op { fill: none; stroke: var(--ms-blk-e); stroke-width: 2; stroke-dasharray: 10 6; }
+.ms-node .nd-bar { fill: var(--ms-reb); } .ms-node .nd-st { fill: none; stroke: var(--ms-reb); stroke-width: 3; }
+.ms-node .nd-d { fill: none; stroke: var(--muted); stroke-width: 2; }
+.ms-node .nd-t { font: 600 26px/1 var(--font-ui); fill: var(--ink); }
+.ms-node figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 64ch; }
+#msApp.rp-nosvg #msBox { display: none; }
+@media print {
+  .fp-app { --ms-blk: #ece7dc; --ms-blk-e: #8f887a; --ms-cut: #f2c178; --ms-strip: #f7dfb4; --ms-lint: #b7bab4; --ms-op: #fff; --ms-reb: #c4342b; --ms-sky: #fff; --ms-sl: #e0473c; --ms-part: #e3e6ea; }
+}
+.ms-svg .blk.end { fill: var(--ms-blk); stroke: var(--ms-blk-e); opacity: .7; }
+/* ---------- перегородки ГКЛ: план, развёртки каркаса, узлы ---------- */
+:root { --gk-p: #dde5ee; --gk-p-e: #6f7f8d; --gk-pn: #9aa3aa; --gk-st: #7d8890; --gk-ua: #2f6f9a; --gk-wood: #cfa871; --gk-emb: #e6c78e;
+  --gk-sh: #f6f4ee; --gk-wet: #d3ead9; --gk-tile: #9cc3d4; --gk-keep: #d9473b; --gk-ufh: #d1741f; --gk-w: #23708a; --gk-wetl: #3d9a68;
+  --gk-gkl: #f3f0e8; --gk-gklv: #cfe6d4; --gk-wool: #f0d98f; --gk-seal: #c4342b; --gk-wp: #2f73c9; --gk-lam: #c9a77a; --gk-tilen: #a9cbd9; --gk-vb: #6a5acd; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --gk-p: #2f3a45; --gk-p-e: #9aaab8; --gk-pn: #77818a; --gk-st: #a2adb5; --gk-ua: #7fb3d9; --gk-wood: #8c6b3e; --gk-emb: #8a6f42;
+    --gk-sh: #1f2529; --gk-wet: #23412f; --gk-tile: #2d5466; --gk-keep: #ff6b5e; --gk-ufh: #f2a557; --gk-w: #5fb9d6; --gk-wetl: #6fcf98;
+    --gk-gkl: #4a4840; --gk-gklv: #34503d; --gk-wool: #6e6234; --gk-seal: #ff7b72; --gk-wp: #6fa8ff; --gk-lam: #7a6243; --gk-tilen: #3b6576; --gk-vb: #a99cff; }
+}
+:root[data-theme="dark"] { --gk-p: #2f3a45; --gk-p-e: #9aaab8; --gk-pn: #77818a; --gk-st: #a2adb5; --gk-ua: #7fb3d9; --gk-wood: #8c6b3e; --gk-emb: #8a6f42;
+  --gk-sh: #1f2529; --gk-wet: #23412f; --gk-tile: #2d5466; --gk-keep: #ff6b5e; --gk-ufh: #f2a557; --gk-w: #5fb9d6; --gk-wetl: #6fcf98;
+  --gk-gkl: #4a4840; --gk-gklv: #34503d; --gk-wool: #6e6234; --gk-seal: #ff7b72; --gk-wp: #6fa8ff; --gk-lam: #7a6243; --gk-tilen: #3b6576; --gk-vb: #a99cff; }
+.ms-svg .gk-p { fill: var(--gk-p); stroke: var(--gk-p-e); }
+.ms-svg .gk-mw { fill: var(--fp-wall); stroke: var(--fp-wall-edge); }
+.ms-svg .gk-ghost { fill: none; stroke: var(--gk-p-e); }
+.ms-svg .gk-pn { fill: var(--gk-pn); stroke: none; }
+.ms-svg .gk-st { fill: var(--gk-st); stroke: none; } .ms-svg .gk-st.ex { fill: var(--gk-ua); }
+.ms-svg .gk-ua { fill: var(--gk-ua); stroke: none; }
+.ms-svg .gk-wood { fill: var(--gk-wood); stroke: var(--ms-blk-e); }
+.ms-svg .gk-emb { fill: var(--gk-emb); stroke: var(--gk-wood); } .ms-svg .gk-emb.back { opacity: .5; }
+.ms-svg .gk-sh { fill: var(--gk-sh); stroke: none; } .ms-svg .gk-sh.wet { fill: var(--gk-wet); }
+.ms-svg .gk-tile { fill: var(--gk-tile); opacity: .45; stroke: none; }
+.ms-svg .gk-scr { fill: var(--ms-lint); stroke: none; opacity: .75; } .ms-svg .gk-xps { fill: var(--rp-eps); stroke: none; }
+.ms-svg .gk-ceil { fill: var(--fp-furn); stroke: none; }
+.ms-svg .gk-keep { fill: var(--gk-keep); opacity: .3; stroke: none; }
+.ms-svg .gk-pipe { stroke: none; } .ms-svg .gk-pipe.ufh { fill: var(--gk-ufh); } .ms-svg .gk-pipe.w { fill: var(--gk-w); }
+.ms-svg .gk-dw { fill: var(--ink); stroke: none; }
+.ms-svg .gk-box { fill: var(--fp-card); stroke: var(--ink); } .ms-svg .gk-box.back { stroke-dasharray: 6 5; opacity: .6; }
+.ms-svg .ln.gk-j2 { stroke: var(--gk-ua); } .ms-svg .ln.gk-j1 { stroke: var(--gk-ua); opacity: .7; }
+.ms-svg .ln.gk-jl { stroke: var(--gk-wood); opacity: .6; } .ms-svg .ln.gk-cut { stroke: var(--gk-keep); } .ms-svg .ln.gk-wetl { stroke: var(--gk-wetl); }
+.ms-svg .t.rm { font-weight: 500; fill: var(--muted); } .ms-svg .t.mk { font-weight: 700; fill: var(--gk-ua); }
+.fp-legend .lg.sw.gkp { background: var(--gk-p); border-color: var(--gk-p-e); } .fp-legend .lg.sw.gkwood { background: var(--gk-wood); }
+.fp-legend .lg.sw.gkkeep { background: color-mix(in srgb, var(--gk-keep) 35%, transparent); } .fp-legend .lg.sw.gkst { background: var(--gk-st); }
+.fp-legend .lg.sw.gkua { background: var(--gk-ua); } .fp-legend .lg.sw.gkemb { background: var(--gk-emb); } .fp-legend .lg.sw.gkwet { background: var(--gk-wet); }
+.fp-legend .lg.sw.gktile { background: color-mix(in srgb, var(--gk-tile) 45%, transparent); }
+.fp-legend .lg.wetl { width: 16px; border-top: 3px solid var(--gk-wetl); } .fp-legend .lg.cutl { width: 16px; border-top: 2px dashed var(--gk-keep); }
+.fp-legend .lg.jl { width: 16px; border-top: 1px solid var(--gk-wood); } .fp-legend .lg.j2 { width: 16px; border-top: 2px dashed var(--gk-ua); } .fp-legend .lg.j1 { width: 16px; border-top: 2px dotted var(--gk-ua); }
+.fp-legend .lg.gkdw { width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--ink); }
+.fp-legend .lg.gkbox { width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; }
+.gk-node svg { max-width: 640px; } .gk-node svg.big { max-width: 520px; }
+.gk-node .nd-scr { fill: var(--ms-lint); stroke: var(--ms-blk-e); stroke-width: 1.5; }
+.gk-node .nd-gkl { fill: var(--gk-gkl); stroke: var(--ms-blk-e); stroke-width: 1; } .gk-node .nd-gklv { fill: var(--gk-gklv); stroke: var(--ms-blk-e); stroke-width: 1; }
+.gk-node .nd-wool { fill: var(--gk-wool); stroke: none; opacity: .8; }
+.gk-node .nd-pr { fill: none; stroke: var(--gk-st); stroke-width: 3; } .gk-node .nd-stud { fill: var(--gk-sh); stroke: var(--gk-st); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.gk-node .nd-tape { fill: var(--ink); } .gk-node .nd-seal { fill: var(--gk-seal); } .gk-node .nd-dw { fill: var(--ink); }
+.gk-node .nd-lam { fill: var(--gk-lam); stroke: var(--ms-blk-e); stroke-width: 1; } .gk-node .nd-plinth { fill: var(--gk-lam); stroke: var(--ms-blk-e); stroke-width: 1; }
+.gk-node .nd-tile { fill: var(--gk-tilen); stroke: var(--ms-blk-e); stroke-width: 1; } .gk-node .nd-wp { fill: none; stroke: var(--gk-wp); stroke-width: 3; }
+.gk-node .nd-wood { fill: var(--gk-wood); stroke: var(--ms-blk-e); stroke-width: 1.5; } .gk-node .nd-vb { fill: none; stroke: var(--gk-vb); stroke-width: 2.5; stroke-dasharray: 10 5; }
+.gk-node .nd-pp { fill: var(--gk-sh); stroke: var(--gk-st); stroke-width: 1.5; } .gk-node .nd-plaster { fill: var(--gk-sh); stroke: var(--ms-blk-e); stroke-width: 1; }
+.gk-node .nd-ua { fill: var(--gk-ua); } .gk-node .nd-hdr { fill: var(--gk-pn); stroke: var(--gk-st); stroke-width: 3; } .gk-node .nd-st2 { fill: var(--gk-st); }
+.gk-node .nd-door { fill: var(--ms-op); stroke: var(--ms-blk-e); stroke-width: 4; stroke-dasharray: 20 12; }
+.gk-node .nd-sheet { fill: none; stroke: var(--gk-ua); stroke-width: 9; stroke-dasharray: 36 18; stroke-linejoin: round; }
+.gk-node .nd-dim { fill: none; stroke: var(--ink); stroke-width: 5; } .gk-node .nd-t.big { font-size: 78px; }
+.gk-node .nd-ld { fill: none; stroke: var(--muted); stroke-width: 1.5; } .gk-node .nd-ld.big { stroke-width: 5; }
+.gk-node .nd-cn { fill: var(--fp-card); stroke: var(--ink); stroke-width: 2; } .gk-node .nd-cnt { font: 700 24px/1 var(--font-ui); fill: var(--ink); }
+.gk-node figcaption { max-width: 72ch; } .gk-call { margin: 2px 0 6px; padding-left: 22px; } .gk-call li { margin: 2px 0; }
+@media print {
+  .fp-app { --gk-p: #dde5ee; --gk-p-e: #6f7f8d; --gk-pn: #9aa3aa; --gk-st: #7d8890; --gk-ua: #2f6f9a; --gk-wood: #cfa871; --gk-emb: #e6c78e; --gk-sh: #f6f4ee; --gk-wet: #d3ead9; --gk-tile: #9cc3d4; --gk-keep: #d9473b; --gk-ufh: #d1741f; --gk-w: #23708a; --gk-wetl: #3d9a68;
+    --gk-gkl: #f3f0e8; --gk-gklv: #cfe6d4; --gk-wool: #f0d98f; --gk-seal: #c4342b; --gk-wp: #2f73c9; --gk-lam: #c9a77a; --gk-tilen: #a9cbd9; --gk-vb: #6a5acd; }
+}
+.ms-svg .gk-sh.alt { fill: color-mix(in srgb, var(--gk-sh) 86%, var(--gk-ua)); } .ms-svg .gk-sh.wet.alt { fill: color-mix(in srgb, var(--gk-wet) 82%, var(--gk-wetl)); }
+/* гнездо под прогон над пяткой фронтона */
+.ms-svg .purw { fill: var(--gk-wood); stroke: var(--ms-blk-e); } .ms-svg .woolf { fill: var(--gk-wool); stroke: none; }
+.fp-legend .lg.sw.purw { background: var(--gk-wood); } .fp-legend .lg.sw.woolf { background: var(--gk-wool); }
+.ms-node .nd-blkc { fill: var(--ms-cut); stroke: var(--ms-blk-e); stroke-width: 2; } .ms-node .nd-blkf { fill: var(--ms-blk); stroke: var(--ms-blk-e); stroke-width: 2; }
+.ms-node .nd-woolf { fill: var(--gk-wool); stroke: none; } .ms-node .nd-wd { fill: var(--gk-wood); stroke: var(--ms-blk-e); stroke-width: 2; }
+.ms-node .nd-wpb { fill: none; stroke: var(--ink); stroke-width: 6; } .ms-node .nd-psul { fill: none; stroke: var(--gk-ua); stroke-width: 5; stroke-dasharray: 14 8; }
+.ms-node .nd-m16 { fill: var(--ink); } .ms-node .nd-sec { fill: none; stroke: var(--ms-blk-e); stroke-width: 1.5; }
+.ms-node .nd-roof { fill: var(--gk-wood); stroke: var(--ms-blk-e); stroke-width: 2; opacity: .55; }

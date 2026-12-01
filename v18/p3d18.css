@@ -1,0 +1,17 @@
+/* ---------- щиты в 3D ---------- */
+.p3d-card { padding: 0; overflow: hidden; }
+.p3d { position: relative; height: min(66vh, 640px); --p3d-bg: #eef0ec; background: var(--p3d-bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p3d { --p3d-bg: #1d2124; } }
+:root[data-theme="dark"] .p3d { --p3d-bg: #1d2124; }
+.p3d-cv { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.p3d-cv:active { cursor: grabbing; }
+.p3d-cv:focus-visible { box-shadow: inset 0 0 0 2px var(--accent, #e0661a); }
+.p3d-no { margin: 0; padding: 24px 16px; color: var(--muted); }
+.p3d-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
+.p3d-info { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 1.4; }
+.p3d-info b { display: block; }
+.p3d-info span { color: var(--muted); }
+@media (max-width: 700px) { .p3d { height: 56vh; } }
+@media print { .p3d-card { display: none !important; } }
+.p3d-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.p3d-btns .chip[aria-label] { min-width: 40px; justify-content: center; }

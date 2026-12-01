@@ -1,0 +1,178 @@
+/* ---------- электрощит ---------- */
+:root { --el-res: #b0601c; --el-bad: #b3261e; --dn-in: #e7e5df; --dn-qf: #dde8f4; --dn-qfd: #dcefe0; --dn-rcd: #ece2f1; --dn-edge: #b9beb6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --el-res: #e8a564; --el-bad: #ff7b72; --dn-in: #2c3134; --dn-qf: #1f3142; --dn-qfd: #1e3a29; --dn-rcd: #362a3e; --dn-edge: #4a5257; } }
+:root[data-theme="dark"] { --el-res: #e8a564; --el-bad: #ff7b72; --dn-in: #2c3134; --dn-qf: #1f3142; --dn-qfd: #1e3a29; --dn-rcd: #362a3e; --dn-edge: #4a5257; }
+:root { --el-sel: #d6336c; --w-l1: #8a5a2b; --w-l2: #1d1f21; --w-l2o: #1d1f21; --w-l3: #8d9396; --w-n: #2563c9; --w-peg: #2e9a44; --w-pey: #efc21a; --el-box: #f5f6f2; --el-rail: #c9cdc5; --el-comb: #ddd8ca; --el-lever: #5b636a; --el-disp: #3b4a52; --el-cab: #5a6166; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --el-sel: #f783ac; --w-l1: #c98d52; --w-l2: #0d0e0f; --w-l2o: #b8c0c5; --w-l3: #9aa1a5; --w-n: #5d93f2; --w-peg: #3fae58; --w-pey: #e3bb1c; --el-box: #1d2327; --el-rail: #3b4247; --el-comb: #4d4a41; --el-lever: #aab2b7; --el-disp: #7f9aa6; --el-cab: #8d959a; } }
+:root[data-theme="dark"] { --el-sel: #f783ac; --w-l1: #c98d52; --w-l2: #0d0e0f; --w-l2o: #b8c0c5; --w-l3: #9aa1a5; --w-n: #5d93f2; --w-peg: #3fae58; --w-pey: #e3bb1c; --el-box: #1d2327; --el-rail: #3b4247; --el-comb: #4d4a41; --el-lever: #aab2b7; --el-disp: #7f9aa6; --el-cab: #8d959a; }
+.el-app .el-card { padding: 10px 10px 12px; }
+#elApp.rp-nosvg #elSheetCard, #elApp[data-drawing="wire"] #elSheetCard { display: none; }
+.el-sheet { display: flex; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 10px; background: var(--fp-card); }
+.el-sheet:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.el-sheet svg { display: block; flex: none; }
+.el-sheet .el-lab { position: sticky; left: 0; z-index: 1; background: var(--fp-card); box-shadow: 1px 0 0 var(--line); }
+.el-svg text { font: 500 10px/1 var(--font-ui); fill: var(--ink); }
+.el-svg .w { stroke: var(--ink); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+.el-svg .w.th { stroke-width: 1; }
+.el-svg .w.hol { fill: var(--fp-card); }
+.el-svg .w.fill { fill: var(--ink); stroke: none; }
+.el-svg .w.dash { stroke-dasharray: 3 2; stroke-width: 1; }
+.el-svg .bus { stroke: var(--ink); stroke-width: 3.5; stroke-linecap: square; }
+.el-svg .bus.res { stroke: var(--el-res); }
+.el-svg .ctl { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 3; fill: none; }
+.el-svg .grid { stroke: var(--line); stroke-width: 1; }
+.el-svg text.h { font: 700 13px/1 var(--font-ui); }
+.el-svg text.sm { font-size: 10.5px; }
+.el-svg text.xs { font-size: 9.5px; fill: var(--muted); }
+.el-svg text.b { font-weight: 700; }
+.el-svg text.ref { font-size: 9.5px; font-weight: 600; }
+.el-svg text.bl { font-size: 10px; font-weight: 600; fill: var(--muted); letter-spacing: .02em; }
+.el-svg text.bl.res { fill: var(--el-res); }
+.el-svg text.cell { font-size: 10px; font-variant-numeric: tabular-nums; }
+.el-svg text.cell.b { font-weight: 700; }
+.el-svg text.cell.bad { fill: var(--el-bad); font-weight: 700; }
+.el-svg text.lab { font-weight: 600; fill: var(--muted); }
+.el-svg text.nm { font-size: 10.5px; font-weight: 600; }
+.el-svg text.nm2 { font-size: 9px; fill: var(--muted); }
+.fp-legend .lg.el-bus { border-top: 3px solid var(--ink); width: 18px; height: 0; }
+.fp-legend .lg.el-bus.res { border-top-color: var(--el-res); }
+.fp-legend .lg.el-ctl { border-top: 1.5px dashed var(--muted); width: 18px; height: 0; }
+.el-how, .el-chk { margin: 4px 0 12px; padding-left: 20px; font-size: 13px; } .el-how li, .el-chk li { margin: 5px 0; }
+.el-chk { list-style: none; padding-left: 0; } .el-chk li.bad b { color: var(--el-bad); }
+.el-din { display: grid; gap: 10px; margin: 6px 0 10px; }
+.el-rail { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--fp-room); break-inside: avoid; }
+.el-rt { font-size: 12px; color: var(--muted); margin: 0 2px 6px; } .el-rt b { color: var(--ink); }
+.el-rg { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 2px; }
+.dn { min-width: 0; min-height: 74px; border: 1px solid var(--dn-edge); border-radius: 4px; padding: 4px 3px; background: var(--dn-in); display: flex; flex-direction: column; gap: 2px;
+  font: 500 10px/1.2 var(--font-ui); color: var(--ink); overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.dn b { font-size: 10.5px; } .dn .r { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dn .s { color: var(--muted); font-size: 9.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.dn.qf { background: var(--dn-qf); } .dn.qfd { background: var(--dn-qfd); } .dn.rcd { background: var(--dn-rcd); }
+.dn.res { box-shadow: inset 0 3px 0 var(--el-res); }
+.dn.spare { background: transparent; border-style: dashed; min-height: 74px; }
+.fp-legend .lg.sw.dn-in { background: var(--dn-in); } .fp-legend .lg.sw.dn-qf { background: var(--dn-qf); } .fp-legend .lg.sw.dn-qfd { background: var(--dn-qfd); }
+.fp-legend .lg.sw.dn-rcd { background: var(--dn-rcd); } .fp-legend .lg.sw.dn-res { background: var(--fp-card); box-shadow: inset 0 3px 0 var(--el-res); }
+.el-dlg { margin: 0 0 10px; }
+/* подключение: щит спереди */
+.el-app .el-wh { margin: 4px 4px 8px; }
+.el-wire { overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 10px; background: var(--fp-card); }
+.el-wire:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.el-wire svg { display: block; width: 100%; height: auto; min-width: 660px; max-width: 860px; margin: 0 auto; }
+.el-wsvg text { font: 500 8.5px/1 var(--font-ui); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.el-wsvg .box { fill: var(--el-box); stroke: var(--ink); stroke-width: 1.4; }
+.el-wsvg .rail { fill: var(--el-rail); }
+.el-wsvg .free { fill: none; stroke: var(--dn-edge); stroke-width: 1; stroke-dasharray: 3 2.5; }
+.el-wsvg text.fr { font-size: 8px; fill: var(--muted); }
+.el-wsvg .bdg { fill: var(--fp-card); stroke: var(--muted); stroke-width: 1; }
+.el-wsvg text.bdt { font-weight: 700; font-size: 9px; fill: var(--muted); }
+.el-wsvg .dv { fill: var(--dn-in); stroke: var(--dn-edge); stroke-width: 1; }
+.el-wsvg .dv.qf { fill: var(--dn-qf); } .el-wsvg .dv.qfd { fill: var(--dn-qfd); } .el-wsvg .dv.rcd { fill: var(--dn-rcd); }
+.el-wsvg .rsv { fill: var(--el-res); }
+.el-wsvg .lv { fill: var(--el-lever); }
+.el-wsvg .disp { fill: var(--el-disp); }
+.el-wsvg .ind { fill: #3c9a52; }
+.el-wsvg text.id { font-weight: 700; font-size: 10px; } .el-wsvg text.id1 { font-weight: 700; font-size: 8.6px; }
+.el-wsvg text.rt { font-size: 8.5px; } .el-wsvg text.sb { font-size: 7.5px; fill: var(--muted); } .el-wsvg text.sb1 { font-size: 6.8px; fill: var(--muted); }
+.el-wsvg .tm { fill: var(--el-box); stroke: var(--muted); stroke-width: .9; }
+.el-wsvg .comb { fill: var(--el-comb); stroke: var(--dn-edge); stroke-width: .8; }
+.el-wsvg .wh { fill: none; stroke: var(--el-box); stroke-width: 5.4; stroke-linecap: butt; stroke-linejoin: round; }
+.el-wsvg .wo { fill: none; stroke: var(--w-l2o); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.el-wsvg .wr { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.el-wsvg .wh.in { stroke-width: 6.6; } .el-wsvg .wo.in { stroke-width: 4.6; } .el-wsvg .wr.in { stroke-width: 3.3; }
+.el-wsvg .wh.th { stroke-width: 4.4; } .el-wsvg .wo.th { stroke-width: 3; } .el-wsvg .wr.th { stroke-width: 1.7; }
+.el-wsvg .p1 { stroke: var(--w-l1); } .el-wsvg .p2 { stroke: var(--w-l2); } .el-wsvg .p3 { stroke: var(--w-l3); } .el-wsvg .pn { stroke: var(--w-n); }
+.el-wsvg .pe { stroke: var(--w-peg); } .el-wsvg .wr.pey { stroke: var(--w-pey); stroke-dasharray: 4 4; stroke-linecap: butt; }
+.el-wsvg .jd.p1, .el-wsvg .st.p1 { fill: var(--w-l1); stroke: none; } .el-wsvg .jd.p2, .el-wsvg .st.p2 { fill: var(--w-l2); stroke: none; }
+.el-wsvg .jd.p3, .el-wsvg .st.p3 { fill: var(--w-l3); stroke: none; } .el-wsvg .jd.pn, .el-wsvg .st.pn { fill: var(--w-n); stroke: none; }
+.el-wsvg .st.p2, .el-wsvg .jd.p2 { stroke: var(--w-l2o); stroke-width: .6; }
+.el-wsvg .pey-f { fill: var(--w-pey); } .el-wsvg .peg-f { fill: var(--w-peg); }
+.el-wsvg .bar.n { fill: var(--w-n); } .el-wsvg .bar.pe { fill: url(#elPeStr); stroke: var(--w-peg); stroke-width: .8; }
+.el-wsvg .scr { fill: var(--el-box); }
+.el-wsvg .pill.n { fill: var(--w-n); } .el-wsvg .pill.pe { fill: var(--w-pey); stroke: var(--w-peg); stroke-width: 1.2; }
+.el-wsvg text.pt { font-weight: 700; font-size: 6.5px; fill: #fff; } .el-wsvg text.pt.pe { fill: #1d2327; font-size: 6px; }
+.el-wsvg .ring { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.el-wsvg .ctl { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 4 3; }
+.el-wsvg .cab { fill: none; stroke: var(--el-cab); stroke-width: 8; stroke-linecap: round; }
+.el-wsvg .tg { fill: var(--fp-card); stroke: var(--muted); stroke-width: .9; }
+.el-wsvg text.tgt { font-weight: 700; font-size: 8.5px; }
+.el-wsvg text.nm { font-size: 9px; }
+.el-wsvg text.ref { font-size: 7.5px; fill: var(--muted); }
+.el-wsvg text.phl { font-weight: 700; font-size: 7.5px; fill: var(--muted); }
+.el-wsvg text.ot { font-size: 9px; fill: var(--muted); }
+.el-wsvg text.h { font-weight: 700; font-size: 10.5px; fill: var(--muted); }
+.el-wsvg text.bh { font-weight: 700; font-size: 9px; } .el-wsvg text.bh.s { font-size: 8px; }
+.el-wsvg text.bt { font-size: 8px; fill: var(--muted); }
+.fp-legend .lg.el-w { width: 20px; height: 3px; border: 0; border-radius: 2px; background: var(--w-l1); }
+.fp-legend .lg.el-w.p2 { background: var(--w-l2); box-shadow: 0 0 0 1px var(--w-l2o); } .fp-legend .lg.el-w.p3 { background: var(--w-l3); } .fp-legend .lg.el-w.pn { background: var(--w-n); }
+.fp-legend .lg.el-w.pe { background: repeating-linear-gradient(90deg, var(--w-peg) 0 4px, var(--w-pey) 4px 8px); }
+.fp-legend .lg.el-pill { width: auto; height: auto; border: 0; padding: 1px 4px; border-radius: 6px; background: var(--w-n); color: #fff; font: 700 9px/1.1 var(--font-ui); font-style: normal; }
+.fp-legend .lg.el-comb { width: 20px; height: 8px; border: 1px solid var(--dn-edge); border-radius: 2px; background: linear-gradient(var(--el-comb) 0 1px, var(--w-l1) 1px 3px, var(--el-comb) 3px 4px, var(--w-n) 4px 6px, var(--el-comb) 6px); }
+.fp-legend .lg.el-ring { width: 9px; height: 9px; border: 1.2px solid var(--ink); border-radius: 50%; }
+.fp-legend .lg.el-tag { width: auto; height: auto; border: 1px solid var(--muted); border-radius: 3px; padding: 0 3px; color: var(--ink); font: 700 9px/1.3 var(--font-ui); font-style: normal; }
+.el-ord li { margin: 6px 0; }
+/* кросс-модуль, наконечник на два провода, конец кабеля */
+.el-wsvg .fer { fill: var(--el-box); stroke: var(--ink); stroke-width: .9; }
+.el-wsvg .tg.tgc { fill: var(--el-cab); stroke: var(--el-cab); }
+.el-wsvg text.tgt.tgc { fill: var(--el-box); }
+.el-wsvg .tm.xt { stroke: var(--el-box); stroke-width: .9; } .el-wsvg .tm.xt.p1 { fill: var(--w-l1); } .el-wsvg .tm.xt.p2 { fill: var(--w-l2); stroke: var(--w-l2o); }
+.el-wsvg .tm.xt.p3 { fill: var(--w-l3); } .el-wsvg .tm.xt.pn { fill: var(--w-n); }
+.el-wsvg text.xbl { font-weight: 700; font-size: 6.5px; fill: var(--muted); }
+.el-wsvg .wh.bund { stroke-width: 7.4; } .el-wsvg .wr.bund { stroke-width: 4; }
+.fp-legend .lg.el-tag.tgc { background: var(--el-cab); border-color: var(--el-cab); color: var(--el-box); }
+.fp-legend .lg.el-xd { width: 20px; height: 13px; border: 1px solid var(--dn-edge); border-radius: 2px;
+  background: linear-gradient(var(--dn-in) 0 1.5px, var(--w-n) 1.5px 3.5px, var(--dn-in) 3.5px 4.5px, var(--w-l1) 4.5px 6.5px, var(--dn-in) 6.5px 7.5px, var(--w-l2) 7.5px 9.5px, var(--dn-in) 9.5px 10.5px, var(--w-l3) 10.5px 12.5px, var(--dn-in) 12.5px); }
+.fp-legend .lg.el-fer { width: 8px; height: 10px; border: 1px solid var(--ink); border-radius: 2px; background: linear-gradient(90deg, var(--fp-card) 0 2px, var(--w-l1) 2px 3.4px, var(--fp-card) 3.4px 4.6px, var(--w-l1) 4.6px 6px, var(--fp-card) 6px); }
+/* выбор на схеме подключения */
+.el-app .el-whint { margin: -2px 4px 8px; }
+.el-wsvg [data-k] { cursor: pointer; }
+.el-wsvg .hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; }
+.el-wsvg .hitr { fill: transparent; stroke: none; }
+.el-wsvg .ly-dots, .el-wsvg .ly-focus { pointer-events: none; }
+.el-wsvg .ly-wr, .el-wsvg .ly-dots, .el-wsvg [data-f], .el-wsvg .ctx { transition: opacity .15s; }
+.el-wsvg.fx .ly-wr, .el-wsvg.fx .ly-dots { opacity: .1; }
+.el-wsvg.fx [data-f]:not(.on) { opacity: .1; }
+.el-wsvg.fx .ctx { opacity: .4; }
+.el-wsvg .dv.sel { stroke: var(--el-sel); stroke-width: 2.4; }
+.el-wsvg .wr.fs { stroke-width: 2.6; stroke-linecap: butt; }
+@media (hover: hover) { .el-wsvg g[data-k^="d:"]:hover > .dv, .el-wsvg g[data-k^="t:"]:hover > .tg { stroke: var(--el-sel); } }
+.el-wf { position: fixed; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); max-height: 44vh; overflow: auto; overscroll-behavior: contain;
+  background: var(--fp-card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 0 14px 12px; font-size: 13px; line-height: 1.42; }
+.el-wf[hidden] { display: none; }
+.el-wf-h { position: sticky; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 0 2px; background: var(--fp-card); }
+.el-wf-h b { font-size: 14px; line-height: 1.3; padding-top: 4px; }
+.el-wf-h .chip { flex: none; }
+.el-wf p { margin: 6px 0 0; }
+.el-wf .sub { color: var(--muted); margin-top: 2px; }
+.el-wf .way { font-variant-numeric: tabular-nums; color: var(--muted); }
+.el-wf .mt { color: var(--muted); font-size: 12.5px; }
+@media (min-width: 1100px) { .el-wf { left: auto; right: 20px; transform: none; width: 400px; max-height: 60vh; } }
+@media (max-width: 700px) {
+  .el-rg { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .dn, .dn.spare { min-height: 68px; }
+}
+@media print {
+  .fp-app { --el-res: #b0601c; --el-bad: #b3261e; --dn-in: #e7e5df; --dn-qf: #dde8f4; --dn-qfd: #dcefe0; --dn-rcd: #ece2f1; --dn-edge: #b9beb6; }
+  .fp-app { --w-l1: #8a5a2b; --w-l2: #1d1f21; --w-l2o: #1d1f21; --w-l3: #8d9396; --w-n: #2563c9; --w-peg: #2e9a44; --w-pey: #efc21a; --el-box: #f5f6f2; --el-rail: #c9cdc5; --el-comb: #ddd8ca; --el-lever: #5b636a; --el-disp: #3b4a52; --el-cab: #5a6166; }
+  .el-app .el-wire { overflow: visible; border: 0; }
+  .el-app .el-wire svg { min-width: 0; max-width: none; width: auto; height: 238mm; margin: 0; }
+  .el-app .el-wh, .el-app .el-whint, .el-wf { display: none !important; }
+  .el-wsvg.fx .ly-wr, .el-wsvg.fx .ly-dots, .el-wsvg.fx [data-f], .el-wsvg.fx .ctx { opacity: 1 !important; }
+  .el-wsvg .ly-focus { display: none; }
+  .el-wsvg .dv.sel { stroke: var(--dn-edge); stroke-width: 1; }
+  /* на листе A3 — схема слева, условные обозначения справа */
+  .el-app #elWireCard:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 8mm; align-items: start; break-inside: avoid; }
+  .el-app #elWireCard .el-wire { grid-row: 1 / span 2; }
+  .el-app #elWireCard .fp-legend { flex-direction: column; align-items: flex-start; gap: 5px; padding: 0; font-size: 11px; }
+  .el-app #elWireCard .fp-caption { padding: 4mm 0 0; font-size: 11px; }
+  .el-app .el-sheet { overflow: visible; border: 0; zoom: 0.88; }
+  .el-app .el-sheet .el-lab { position: static; box-shadow: none; }
+  .el-app[data-drawing="sch"] .fp-tables { break-before: page; }
+  /* сборка и журнал — без схемы сверху: таблицы с первой страницы, а не после пустой */
+  .el-app[data-drawing="din"] .fp-tables, .el-app[data-drawing="cab"] .fp-tables { break-before: auto; }
+}
+
+/* ред. 70: вариант щита — с генератором или без */
+.el-var { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 20px 10px; font-size: 13px; color: var(--muted); }
+.el-var > span:first-child { font-weight: 600; color: var(--ink); }
+.el-var .el-vd { flex: 1 1 220px; min-width: 0; }
+@media print { .el-var { display: none; } }
