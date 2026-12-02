@@ -1,6 +1,6 @@
 import asyncio, json, os
 from playwright.async_api import async_playwright
-# ревью ред. 37: две покупки цемента по 3000 ₽ в один день в разных магазинах — после переноса проекта обе на месте
+# Две покупки цемента по 3000 ₽ в один день в разных магазинах — после переноса проекта обе на месте
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

@@ -28,7 +28,7 @@ The yellow rafter sits on the south slope at the west gable. Its cut sheet shows
 
 ## Open the model
 
-On the start screen, choose **Стройка за минуту** to watch the entire build or **Прогулка по дому** to walk in from the porch. To return to the guide, choose **Разделы → С чего начать**.
+On the start screen, choose **Стройка за минуту** to watch the entire build or **Прогулка по дому** to walk in from the porch. Use the browser’s Back and Forward buttons to move between drawings you have opened. To return to the guide, choose **Разделы → С чего начать**.
 
 Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. The interface is in Russian. If WebGL is unavailable, the drawings and cost estimate remain accessible.
 

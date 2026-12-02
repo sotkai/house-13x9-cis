@@ -15,7 +15,7 @@ const ALLOWED = {   // 'k1 × k2' (по алфавиту): почему так �
   'blk × fm.wood': 'обвязка 100×150 над перегородкой опирается в стены на 150 мм', 'blk2 × fm.wood': 'обвязка 100×150 над перегородкой опирается в стены на 150 мм',
 };
 const SPECIAL = new Set(['eps × porch']);
-// известные, ждут решения заказчика (ред. 90) — печатаются, но тест не валят; решённое — убрать отсюда
+// Известные пересечения попадают в отчёт. Код выхода учитывает только новые пересечения.
 const KNOWN = {
   'conc × conc': 'перемычки 2ПБ17-2 и 2ПБ19-3 на Т-стыке несущих стен заходят одна в другую; ступень пятки фронтона на 43 мм в пятке',
   'blkc × conc': 'блок у Т-стыка стоит в месте перемычки 2ПБ17-2',
@@ -58,7 +58,7 @@ const KNOWN = {
       if (!groups.has(key)) groups.set(key, { n: 0, ex: [] }); const g = groups.get(key); g.n++; if (g.ex.length < (process.env.SHOW ? 12 : 3)) g.ex.push(`${p.id} [${p.b.map(Math.round)}] ↔ ${q.id} [${q.b.map(Math.round)}] глубина ${d.map(Math.round).join('/')}`);
     }
     console.log(`\n== этап ${st}: деталей ${it.length}, групп пересечений ${groups.size}`);
-    for (const [k, g] of [...groups].sort((a, c) => c[1].n - a[1].n)) { const ok = ALLOWED[k], kn = KNOWN[k]; if (!ok && !kn) bad++; console.log(`${ok ? '  (задумано: ' + ok + ')' : kn ? '  ! известно, ждёт решения: ' + kn + ' —' : '✗'} ${g.n}×  ${k}`); if (!ok) g.ex.forEach(e => console.log('      ' + e)); }
+    for (const [k, g] of [...groups].sort((a, c) => c[1].n - a[1].n)) { const ok = ALLOWED[k], kn = KNOWN[k]; if (!ok && !kn) bad++; console.log(`${ok ? '  (задумано: ' + ok + ')' : kn ? '  ! известное пересечение: ' + kn + ' —' : '✗'} ${g.n}×  ${k}`); if (!ok) g.ex.forEach(e => console.log('      ' + e)); }
   }
   if (errs.length) { console.log('ошибки страницы', errs.slice(0, 3)); bad++; }
   process.exitCode = bad ? 1 : 0; await b.close();

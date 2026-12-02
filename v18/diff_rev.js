@@ -1,6 +1,6 @@
 // ред. 90: дифференциальная проверка — прошлая редакция как эталон. Печатает все строки сметы и шаги плана, которые изменились
-// на 108 наборах настроек. Запуск: node diff_rev.js <engine.js прошлой редакции> [engine.js новой]. Ожидаемые изменения
-// перечислить в ALLOWED (ключи сметы или id шагов); всё прочее — ошибка, код выхода 1.
+// на 108 наборах настроек. Запуск: node diff_rev.js <engine.js прошлой редакции> [engine.js новой]. ALLOWED содержит ключи строк сметы и шагов с ожидаемыми изменениями.
+// Любое другое отличие даёт код выхода 1.
 const A = require(require('path').resolve(process.argv[2])), B = require(process.argv[3] ? require('path').resolve(process.argv[3]) : __dirname + '/engine.js');
 const ALLOWED = (process.env.ALLOWED || '').split(',').filter(Boolean);
 const conf = [];

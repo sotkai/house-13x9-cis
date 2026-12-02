@@ -32,7 +32,7 @@ async def main():
             print(mode, 'after delete db', len([k for k in store if k.startswith('build/fact/items/')]), 'rows', await pg.evaluate("document.querySelectorAll('#esApp .es-flist tbody tr').length"))
             # перезагрузка: из базы и из браузера
             await pg.reload(); await pg.wait_for_timeout(1300)
-            await pg.click('#estBtn'); await pg.wait_for_timeout(500)
+            await pg.locator('#esApp').wait_for(state='visible')
             await pg.click('#esApp .fp-nav [data-view="fact"]'); await pg.wait_for_timeout(300)
             print(mode, 'after reload rows', await pg.evaluate("document.querySelectorAll('#esApp .es-flist tbody tr').length"), 'side', await pg.evaluate("(document.getElementById('esSummary').innerText.match(/Потрачено[^\\n]*/)||[''])[0]"))
             # CSV через мок downloads
@@ -43,7 +43,7 @@ async def main():
                 # локальные расходы (внесены без базы) → кнопка переноса
                 await pg.evaluate("localStorage.setItem('dom13x9:est:fact', JSON.stringify([...JSON.parse(localStorage.getItem('dom13x9:est:fact')||'[]'), {id:'lx1', d:'2026-10-01', st:'walls', kind:'mat', t:'Клей для блоков', shop:'Леруа', s: 4200, at:'2026-10-01T10:00:00Z', loc:true}]))")
                 await pg.reload(); await pg.wait_for_timeout(1300)
-                await pg.click('#estBtn'); await pg.wait_for_timeout(500)
+                await pg.locator('#esApp').wait_for(state='visible')
                 await pg.click('#esApp .fp-nav [data-view="fact"]'); await pg.wait_for_timeout(300)
                 print(mode, 'local pill', await pg.evaluate("document.querySelectorAll('#esApp .pill.loc').length"), 'sync btn', await pg.evaluate("!!document.getElementById('efSync')"))
                 await pg.screenshot(path='s18_fact_sync.png', full_page=False)

@@ -2047,6 +2047,10 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
 .guide-hero h1 { margin: 0; color: inherit; font: 700 clamp(38px, 5.4vw, 74px)/1 var(--font-display); letter-spacing: -.065em; }
 .guide-hero img { position: absolute; z-index: -1; right: 0; top: 50%; transform: translateY(-50%); width: 51%; height: auto; }
 .guide-main { margin-top: 22px; border: none; border-radius: 7px; background: #f8edc5; color: #213c32; font: 650 15px var(--font-ui); min-height: 46px; padding: 0 21px; cursor: pointer; }
+.guide-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+.guide-shortcuts button { min-height: 48px; padding: 9px 12px; border: 1px solid #9caf9e; border-radius: 7px;
+  background: #eaf0e6; color: #183c30; font: 650 15px/1.3 var(--font-ui); cursor: pointer; }
+.guide-shortcuts button:hover { background: #dde8d9; }
 .guide-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .guide-choice { display: grid; grid-template-columns: 1fr auto; text-align: left; align-content: start; gap: 8px 12px;
   padding: 22px; border: 1px solid #bec9bd; border-radius: 10px; color: #183c30; background: #fdfcf7; cursor: pointer; }
@@ -2082,6 +2086,10 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
       <img src="__GUIDE_HOUSE__" alt="Одноэтажный дом с двускатной крышей, вид со стороны крыльца" width="1000" height="500">
       <button class="guide-main" type="button" id="guideModel">Открыть модель</button>
     </div>
+    <div class="guide-shortcuts" role="group" aria-label="Знакомство с домом">
+      <button type="button" id="guideStages">Стройка за минуту</button>
+      <button type="button" id="guideWalk">Прогулка по дому</button>
+    </div>
     <section class="guide-map" aria-labelledby="guideMapTitle">
       <h2 id="guideMapTitle">Куда нажимать</h2>
       <div class="guide-modes">
@@ -2093,14 +2101,6 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
           <strong>Разделы</strong><i aria-hidden="true">→</i>
           <span>Здесь чертежи и расчёты. Чтобы узнать длину петель, в группе «Инженерия» откройте «Тёплый пол» → «Ведомость». На телефоне листайте вкладки влево и вправо.</span>
         </button>
-        <button class="guide-choice" type="button" id="guideStages">
-          <strong>Стройка за минуту</strong><i aria-hidden="true">→</i>
-          <span>Посмотрите всю стройку от фундамента до готового дома. Стрелками можно листать шаги, кнопкой «Сделано» — отмечать выполненные работы.</span>
-        </button>
-        <button class="guide-choice" type="button" id="guideWalk">
-          <strong>Прогулка по дому</strong><i aria-hidden="true">→</i>
-          <span>Начните у крыльца. Нажмите на пол там, куда хотите пройти.</span>
-        </button>
       </div>
       <details class="guide-reference">
         <summary>Где найти щит, раскрой, смету и план работ</summary>
@@ -2108,8 +2108,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
           <li><b>Щит в 3D.</b> В «Разделах» выберите «Инженерия» → «Электрощит» → «3D».</li>
           <li><b>Раскрой стропил.</b> В «Разделах» откройте «Кровля» → «Кровля и разрезы» → «Раскрой».</li>
           <li><b>Расходы и сроки.</b> Сверху откройте «Смета» для цен и расходов или «План работ» для закупок и отметок. На телефоне он подписан «План».</li>
-          <li><b>Внизу модели</b> переключайтесь между «3D», планом «2D», сетями и участком. Для прогулки нажмите на значок идущего человека.</li>
-          <li><b>Этапы стройки.</b> На телефоне нажмите внизу «Дом», затем название этапа. На компьютере выберите этап в нижней панели.</li>
+          <li><b>Внизу модели</b> переключайтесь между «3D», планом «2D», сетями и участком. Начать прогулку можно и со значка идущего человека. Нажмите на пол там, куда хотите пройти.</li>
+          <li><b>Этапы стройки.</b> На телефоне нажмите внизу «Дом», затем название этапа. На компьютере выберите этап в нижней панели. «Стройка за минуту» показывает весь путь от фундамента до готового дома. Стрелками можно листать шаги, кнопкой «Сделано» отмечать выполненные работы.</li>
           <li><b>Сохранение и печать.</b> Откройте «Разделы» и найдите группу «Итог».</li>
         </ul>
       </details>
@@ -4244,7 +4244,7 @@ function initFoundDrawing() {
     // общий разрез строим по y и зеркалим: снаружи (юг) — слева
     const s = { kind: 'x', at: G.x, lo: H - 4000, hi: H + 5000, skip: [1] };
     let g = `<g transform="translate(${H} 0) scale(-1 1)">` + fndCutSvg(fd, model, s) + '</g>';
-    // внутри мы ничего не меняем; дальше рисуем в координатах u (внутрь от фасада)
+    // Координата u отсчитывается от фасада внутрь дома.
     // стена с дверью: проём, коробка, порог, перемычка
     g += RZ(0, Tw, z.beltTop, -FND.fin.stone, 'scr') + RZ(0, Tw, -FND.fin.stone, 0, 'fin');
     g += RZ(Tw / 2 - 35, Tw / 2 + 35, 0, 620, 'door') + RZ(Tw / 2 - 60, Tw / 2 + 80, 0, 20, 'flash');
@@ -4441,7 +4441,7 @@ function initFoundDrawing() {
       h += `<p>Проверка модели: в верху стены поток ${F(Rp.qTop, 3)} против ${F(Rp.Uw, 3)} по 1D — срез на 1 м достаточно далеко от узла; сколько тепла ушло наружу, столько пришло изнутри. Самое холодное место внутри — угол у пола: на стене ${F(tw, 1)} °C, на полу у стены ${F(tf, 1)} °C при ${tIn} / ${mn(tOut)} °C. Точка росы при ${tIn} °C и влажности ${rh} % — ${F(dew, 1)} °C: конденсата в углу нет.</p>`;
       h += table(['Верх пояса ниже пола, мм', { t: 'L2D', n: 1 }, { t: 'ψ', n: 1 }, { t: 'Угол у пола, °C', n: 1 }],
         Rp.byF.map(([f, l, p, t1]) => [f === Rp.f ? `<b>${F(f)}</b> — как в проекте` : F(f), N(l, 3), N(p, 3), N(tOut + t1 * dT, 1)]));
-      h += '<p class="fp-muted">Расчёт наш, по исходным модели; для проекта ψ подтверждает конструктор своим расчётом температурного поля (СП 50.13330.2024, прил. Г; СП 230.1325800). До этого проверка пола остаётся «при допущениях».</p>';
+      h += '<p class="fp-muted">Коэффициент ψ рассчитан по исходным данным модели. Для рабочего проекта конструктор подтверждает его расчётом температурного поля (СП 50.13330.2024, прил. Г; СП 230.1325800). До этого проверка пола остаётся «при допущениях».</p>';
     }
     h += `<p>Тёплый пол дополнительно отдаёт вниз около 5 % своего тепла: над трубой сопротивление ~0,15, под ней — больше 3 м²·°C/Вт. По EN 1264-4 под полом по грунту нужен утеплитель с R не меньше 1,25 — у ЭППС ${FND.xps} мм ${F(FND.xps / 1000 / FND.lamXps, 2)}.</p>`;
     // подсыпка
@@ -4451,7 +4451,7 @@ function initFoundDrawing() {
     {
       const Fl = fd.gkl.floor, Gp = fd.gkl.plan;
       h += '<h2>Перегородки ГКЛ на стяжке</h2>';
-      h += `<p>${Gp.parts.length} перегородок ГКЛ (${F(Gp.T.area, 1)} м²) стоят на готовой стяжке ${F(Fl.h)} мм по ЭППС ${FND.xps}. Самая тяжёлая — ${Fl.worst.mark}, ${esc(Fl.worst.name)}: ${F(Fl.qk, 2)} кН/м, расчётная ${F(Fl.qd, 2)}. Стяжку считали балкой на упругом основании, и в худшем случае — когда нарезной шов рядом треснул насквозь и плита несёт груз краем: изгиб ${F(Fl.sig, 2)} МПа при допустимых ${F(Fl.R, 2)} (${F(Fl.use * 100)} %), давление на ЭППС ${F(Fl.p, 1)} кПа при длительно допустимых ~${Fl.pR} (${F(Fl.pUse * 100)} %). ${okMark(Fl.ok)}</p>`;
+      h += `<p>${Gp.parts.length} перегородок ГКЛ (${F(Gp.T.area, 1)} м²) стоят на готовой стяжке ${F(Fl.h)} мм по ЭППС ${FND.xps}. Самая тяжёлая — ${Fl.worst.mark}, ${esc(Fl.worst.name)}: ${F(Fl.qk, 2)} кН/м, расчётная ${F(Fl.qd, 2)}. В расчёте стяжка работает как балка на упругом основании. Если соседний шов треснет насквозь, нагрузку воспримет край плиты: изгиб ${F(Fl.sig, 2)} МПа при допустимых ${F(Fl.R, 2)} (${F(Fl.use * 100)} %), давление на ЭППС ${F(Fl.p, 1)} кПа при длительно допустимых ~${Fl.pR} (${F(Fl.pUse * 100)} %). ${okMark(Fl.ok)}</p>`;
       h += `<p class="fp-muted">Принято: стяжка М200 как В15 (Rbt ${String(GKL.scr.Rbt).replace('.', ',')} МПа, γ ${String(GKL.scr.gam).replace('.', ',')}), E ${F(GKL.scr.E)} МПа; постель ${F(Fl.k)} МН/м³ — ЭППС (${GKL.scr.kXps} МН/м³) последовательно с ${fd.o.base === 'prep' ? 'подбетонкой на песке' : 'песком'} (${Fl.kB} МН/м³). Шов — на треть толщины, в ${GKL.cut} мм от оси перегородки: дюбели ПН идут по оси и в него не попадают. Каркас, узлы и раскладка листов — в «Кладка → Перегородки ГКЛ».</p>`;
     }
     h += '<h2>Проверки</h2><ul class="fd-checks">' + fd.checks.map(c => `<li>${okMark(c.ok)} ${esc(c.text)}</li>`).join('') + '</ul>';
@@ -4485,7 +4485,7 @@ function initFoundDrawing() {
       h += `<h2>${esc(s.stage)}</h2><ol class="fd-steps" start="${n + 1}">` + s.items.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('') + '</ol>';
       n += s.items.length;
     }
-    h += '<p class="fp-muted">Это порядок нулевого цикла и пола. Общий план стройки по этапам — следующим шагом.</p>';
+    h += '<p class="fp-muted">Здесь показаны работы по фундаменту и полу. Этапы строительства всего дома собраны в разделе «План работ».</p>';
     return h;
   }
   function renderTables() {
@@ -5291,7 +5291,7 @@ function initMasonry() {
     const ep = estPcs();
     let h = '<h2>Блоки по порядовке</h2>' + table(['Блок', { t: 'Целых', n: 1 }, { t: 'Резаных', n: 1 }, { t: 'Добор по высоте', n: 1 }, { t: 'Нужно', n: 1 }, { t: 'Купить +3 %', n: 1 }, { t: 'м³', n: 1 }],
       M.blocks.map(b => [BNAME(b.w), N(b.full), N(b.cutL), N(b.cutH), N(b.need), { v: `<b>${F(b.buy)}</b>` }, N(bvol(b), 1)]));
-    h += `<p class="fp-muted">Резаные блоки разложены по целым: обрезок от одного идёт на другой, если хватает длины. В смете раньше считали по объёму с запасом 5 %: ${Object.entries(ep).filter(([, v]) => v).map(([w, v]) => `${BNAME(w)} — ${F(v)} шт`).join(', ')}.</p>`;
+    h += `<p class="fp-muted">Резаные блоки разложены по целым: обрезок от одного идёт на другой, если хватает длины. Для сравнения, расчёт по объёму с запасом 5 % даёт следующие количества: ${Object.entries(ep).filter(([, v]) => v).map(([w, v]) => `${BNAME(w)} — ${F(v)} шт`).join(', ')}.</p>`;
     if (M.gables && M.gables.length) {
       h += '<h2>Фронтоны — в том числе</h2>' + table(['Фронтон', 'Блок', { t: 'Рядов', n: 1 }, { t: 'Целых', n: 1 }, { t: 'Косых по скату', n: 1 }, { t: 'Резаных', n: 1 }, { t: 'Добор по высоте', n: 1 }],
         M.gables.map(G => [esc(G.name), BNAME(G.th), N(G.n.rows), N(G.n.full), N(G.n.d), N(G.n.c), N(G.n.hc)]));
@@ -6473,13 +6473,13 @@ function initPanel() {
     const total = P.bom.reduce((q, [k, n]) => q + pr(k) * n, 0);
     rows.push(['<b>Всего по щиту</b>', '', { v: `<b>${F(total)}</b>` }, 'без кабеля и работы']);
     h += '<h2>Комплектация</h2>' + table(['Что', { t: 'Шт', n: 1 }, { t: '₽', n: 1 }, 'Примечание'], rows);
-    h += '<p class="fp-muted">Цены — из сметы, с вашими правками. Дифавтоматы — на 2 модуля (17,5 мм каждый): компактные на 1 модуль дороже примерно на 1 000 ₽ за штуку и щит меньше не сделают — ввод и автоматика всё равно занимают рейку.</p>';
+    h += '<p class="fp-muted">Цены взяты из текущей сметы. Дифавтоматы — на 2 модуля (17,5 мм каждый): компактные на 1 модуль дороже примерно на 1 000 ₽ за штуку и щит меньше не сделают — ввод и автоматика всё равно занимают рейку.</p>';
     // если собрать розетки под общее УЗО
     const alt = P.rcdAlt;
     if (alt.n) {
       const save = alt.n * (pr('rcboA') - pr('brk1')) - alt.groups.length * pr('rcd2');
       h += `<h2>Можно ли дешевле</h2><p>Если собрать обычные розетки под общие УЗО — ${alt.groups.map(q => `${q.ph}: линии ${q.lines.join(', ')}`).join('; ')} — вместо ${alt.n} дифавтоматов встанут ${alt.n} автоматов и ${alt.groups.length} УЗО. ` +
-        `Экономия — ${save > 0 ? `около ${F(Math.round(save / 100) * 100)} ₽` : 'почти никакой'} и ${F(alt.n - alt.groups.length * 2)} модуля, но при утечке на одной линии гаснут сразу две-три соседние. Это того не стоит: оставили дифавтомат на каждую линию.</p>`;
+        `Экономия — ${save > 0 ? `около ${F(Math.round(save / 100) * 100)} ₽` : 'почти никакой'} и ${F(alt.n - alt.groups.length * 2)} модуля, но при утечке на одной линии гаснут сразу две-три соседние. В модели у каждой линии свой дифавтомат.</p>`;
     }
     h += '<p class="fp-muted">Все линии, свет тоже, — на дифзащите 30 мА типа A. Противопожарное УЗО 300 мА на вводе (ПУЭ 7.1.84) — по желанию: 4P 63 А тип S после QS1, ≈ 7 000 ₽ и 4 модуля, место есть.</p>';
     h += '<p class="fp-muted">В санузлах — дополнительное уравнивание потенциалов (ПУЭ 7.1.88, обязательно): коробка с шиной в каждом, к ней провод ПуГВ 1×4 от шины PE щита, PE розеток, корпус электросушителя, стальная ванна или поддон. Коробки и провод — в смете, шаг — в плане работ.</p>';
@@ -8103,7 +8103,7 @@ function initOdPanel() {
     h += '<p class="fp-muted">Межкомнатное полотно 700 — под проём 770–800 мм, 800 — под 870–900, высота 2000 — под проём 2060–2100: проёмы в кладке уже под эти размеры. Двери ставят после стяжки и штукатурки, до чистовой отделки стен — так проще выставить доборы.</p>';
     // по смете
     const winS = pr('window') * P.tot.opA + (pr('sillSet') + prw('wSill')) * P.tot.n, dS = pr('doorEntry') + (pr('doorIn') + prw('wDoor')) * P.doors.filter(d => !d.outer).length;
-    h += '<h2>Сколько стоит</h2>' + table(['Что', { t: '₽', n: 1 }, 'Как считали'], [
+    h += '<h2>Сколько стоит</h2>' + table(['Что', { t: '₽', n: 1 }, 'Основание расчёта'], [
       ['Окна с установкой', { v: F(Math.round(pr('window') * P.tot.opA)) }, `${F(P.tot.opA, 1)} м² проёмов × ${F(pr('window'))} ₽`],
       ['Подоконники, отливы, откосы', { v: F((pr('sillSet') + prw('wSill')) * P.tot.n) }, `${P.tot.n} ${plural(P.tot.n, 'окно', 'окна', 'окон')} × ${F(pr('sillSet') + prw('wSill'))} ₽ с работой`],
       ['Входная дверь', { v: F(pr('doorEntry')) }, 'с установкой'],
@@ -8481,7 +8481,7 @@ function initWzPanel() {
     for (const w of R.walls) for (const m of (w.mods || [])) rows.push([`<b>${w.letter}</b>`, esc(m.label), { v: F(Math.round(m.u0)) }, { v: F(Math.round(m.u1 - m.u0)) }]);
     h += table(['Стена', 'Модуль', { t: 'От левого угла', n: 1 }, { t: 'Ширина', n: 1 }], rows);
     h += '<ul class="el-chk">' + P.checks.map(c => `<li class="${c.ok ? 'ok' : 'bad'}"><b>${c.ok ? '✓' : '✗'} ${esc(c.label)}</b> — стена ${c.wall}, в модуле «${esc(c.mod)}», ${F(c.gap)} мм от его стенки, на ${F(c.v)}.</li>`).join('') + '</ul>';
-    h += '<p class="fp-muted">Розетки под столешницей — не за техникой и не ближе 60 мм к стенке шкафа: тогда до них можно добраться, сняв ящик. Вывод варочной и розетку духовки поставили в соседние шкафы — за встроенной духовкой к ним не подобраться. Над столешницей розетки — на 1 100, между ней и верхними шкафами.</p>';
+    h += '<p class="fp-muted">Розетки под столешницей — не за техникой и не ближе 60 мм к стенке шкафа: тогда до них можно добраться, сняв ящик. Вывод варочной панели и розетка духовки расположены в соседних шкафах — за встроенной духовкой к ним не подобраться. Над столешницей розетки — на 1 100, между ней и верхними шкафами.</p>';
     return h;
   }
   function tileHtml() {
@@ -8756,7 +8756,7 @@ function initStPanel() {
       ...rows.map(([k2, n]) => [esc(ESTP[k2].name), { v: `${F(n, n % 1 ? 1 : 0)} ${ESTP[k2].unit}` }, { v: F(Math.round(pr(k2) * n)) }]),
       ['Установка печи и дымохода', { v: '1 компл' }, { v: F(work) }],
       ['<b>Всего</b>', '', { v: `<b>${F(Math.round(sumM + work))}</b>` }]]);
-    h += '<p class="fp-muted">Цены — из сметы, с вашими правками. Растяжки, кронштейн и разделка — в «комплекте» дымохода; если продавец считает их отдельно, поправьте цену комплекта в смете.</p>';
+    h += '<p class="fp-muted">Цены взяты из текущей сметы. Растяжки, кронштейн и разделка — в «комплекте» дымохода; если продавец считает их отдельно, поправьте цену комплекта в смете.</p>';
     h += '<h2>Порядок работ</h2><ol class="el-how">' +
       `<li><b>Кладка</b>: в северной стене у пола — отверстие под воздуховод Ø${F(P.air.d)} за печью.</li>` +
       `<li><b>Стропила</b>: над печью вырезать участок стропила и поставить два ригеля ${F(ROOF.raft.b)} × ${F(ROOF.raft.h)} — в ${F(STP.gap)} мм от будущей трубы; проём ${F(P.box.a)} × ${F(P.box.a)} мм.</li>` +
@@ -8823,8 +8823,8 @@ function initStPanel() {
 }
 
 // ---------- смета на весь дом: лист поверх модели ----------
-// Количества — из модели, цены — каталог ESTP с вашими правками. Правки цен и выбор «бригада / сами» хранятся
-// в базе страницы (если её открыли в Claude), иначе — в этом браузере.
+// Количество материалов берётся из модели, цены — из каталога ESTP с поправками из сметы. Правки цен и выбор «бригада / сами» хранятся
+// в базе страницы, если она доступна, или в хранилище браузера.
 function initEstimate(deps = {}) {
   const F = ruFmt;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -8835,7 +8835,7 @@ function initEstimate(deps = {}) {
   let T = WALL_T, model = null, fd = null, est = null, tot = null, mode = 'sum', standalone = false;
   let sec = { f: 100, g: 500, rows: 2 }, fopt = {};
   // правки: ov[key] = { p, w }; opts: бригада по этапам, кровля
-  let ov = {}, opts = { cover: 'prof', sewer: 'bio', crew: Object.fromEntries(EST_STAGES.map(s => [s.id, false])), v: 70 };   // ред. 70: заказчик всё делает сам с друзьями
+  let ov = {}, opts = { cover: 'prof', sewer: 'bio', crew: Object.fromEntries(EST_STAGES.map(s => [s.id, false])), v: 70 };   // По умолчанию все этапы выполняются своими силами.
   let store = 'local', dbx = null, readOnly = false;
   // факт: чеки и оплаты по этапам — в базе страницы (по документу на расход), иначе — в этом браузере
   let facts = [], factDel = null, fForm = { st: 'zero', kind: 'mat', d: '' };
@@ -8869,7 +8869,7 @@ function initEstimate(deps = {}) {
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem('dom13x9:' + k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('dom13x9:' + k, JSON.stringify(v)); } catch (e) { /* без памяти */ } } };
   const cleanOpts = o => {
-    // правки до ред. 70 — по старому умолчанию «всё бригадой»: заказчик решил всё делать сам, поэтому один раз — всё сами
+    // В старых сметах бригада была выбрана для всех этапов. При переносе настройки сбрасываются один раз.
     const fresh = o && o.v >= 70;
     const crew = Object.fromEntries(EST_STAGES.map(s => [s.id, fresh && o.crew && typeof o.crew[s.id] === 'boolean' ? o.crew[s.id] : false]));
     return { cover: 'prof', sewer: 'bio', crew, v: 70 };
@@ -8963,7 +8963,7 @@ function initEstimate(deps = {}) {
       : 'Ваши цены сохраняются в этом браузере.';
   }
   renderStore();
-  // база страницы — только если её открыли в Claude; иначе остаёмся на браузере
+  // Без доступа к базе страницы смета хранится в браузере.
   (async () => {
     try {
       if (!window.claude || typeof window.claude.use !== 'function') return;
@@ -9199,7 +9199,7 @@ function initEstimate(deps = {}) {
       const v = id => root.querySelector('#' + id), msg = v('efMsg');
       const f = cleanFact({ d: v('efD').value, st: v('efSt').value, kind: v('efK').value, t: v('efT').value.trim(), shop: v('efShop').value.trim(), s: Number(String(v('efS').value).replace(',', '.')) });
       if (!f) { msg.textContent = 'Впишите сумму больше нуля.'; v('efS').focus(); return; }
-      b.disabled = true; msg.textContent = 'Сохраняю…';
+      b.disabled = true; msg.textContent = 'Сохранение…';
       fForm = { st: f.st, kind: f.kind, d: f.d };
       addFact(f).then(ok => { if (!ok) { b.disabled = false; msg.textContent = 'Не сохранилось — попробуйте ещё раз.'; return; } rerender();
         const m2 = root.querySelector('#efMsg'); if (m2) { m2.textContent = `Добавлено: ${R(f.s)} ₽.`; root.querySelector('#efT').focus(); } });
@@ -9296,8 +9296,8 @@ function initEstimate(deps = {}) {
 }
 
 // ---------- план работ: этапы, сроки, деньги по месяцам и отметки о сделанном ----------
-// Этапы и шаги — planStages по модели; деньги — из сметы (deps.snapshot) с вашими ценами и выбором «бригада / сами».
-// Отметки и дата начала хранятся в базе страницы (если её открыли в Claude), иначе — в этом браузере.
+// Этапы и шаги — planStages по модели; стоимость — из сметы (deps.snapshot) с учётом цен и способа выполнения работ.
+// Отметки и дата начала хранятся в базе страницы, если она доступна, или в хранилище браузера.
 function initPlan(deps) {
   const F = ruFmt;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9813,6 +9813,37 @@ const estApp = initEstimate({ sleeves: sleevesNow });
 const planApp = initPlan({ snapshot: () => estApp.snapshot(), sleeves: sleevesNow });
 const app = $('app'), canvas = $('scene'), labelsEl = $('labels'), panel = $('panel'), header = document.querySelector('.top');
 
+// Один шаг истории на открытый раздел. Вкладки внутри чертежа остаются на том же шаге.
+function bindSectionHistory(roots, readPath, showPath) {
+  const savedPath = () => Array.isArray(history.state?.houseSections) ? history.state.houseSections : [];
+  let returning = false;
+  function record() {
+    if (returning) return;
+    const old = savedPath(), next = readPath();
+    if (old.length > next.length) {
+      // Стрелка в листе и Escape закрывают экран до перехода по истории.
+      returning = true;
+      history.go(next.length - old.length);
+      return;
+    }
+    const prefix = next.slice(0, old.length);
+    if (old.some((key, i) => key !== prefix[i])) {
+      history.replaceState({ ...history.state, houseSections: prefix }, '');
+    }
+    for (let n = old.length + 1; n <= next.length; n++) {
+      history.pushState({ ...history.state, houseSections: next.slice(0, n) }, '');
+    }
+  }
+  // Подготовка к печати временно открывает листы. В историю попадает их состояние в конце операции.
+  const observer = new MutationObserver(record);
+  for (const root of roots) observer.observe(root, { attributes: true, attributeFilter: ['hidden', 'data-section'] });
+  window.addEventListener('popstate', () => {
+    if (returning) { returning = false; record(); }
+    else showPath(savedPath());
+  });
+  if (savedPath().length) showPath(savedPath());
+}
+
 // без 3D (нет WebGL) — страница со всеми листами: чертежи, расчёты, смета и план работ работают и так
 function fail(msg) {
   app.hidden = true;
@@ -9853,6 +9884,12 @@ function fail(msg) {
   foundApp.setSec(sec); foundApp.setOpt(fo); sync();
   for (const sp of document.querySelectorAll('.fp-back span')) sp.textContent = 'Все листы';
   document.body.appendChild(home);
+  const keys = Object.keys(byKey);
+  bindSectionHistory(document.querySelectorAll('.fp-app'), () => keys.filter(k => byKey[k].isOpen()), path => {
+    const next = byKey[path[path.length - 1]];
+    for (const a of Object.values(byKey)) if (a !== next && a.isOpen()) a.close();
+    if (next && !next.isOpen()) next.open(T);
+  });
 }
 
 // ---------- формат ----------
@@ -9894,9 +9931,9 @@ const store = {
   if (store.get('pad72') !== 1) { state.fd.pad = 'sand9'; store.set('pad72', 1); const f2 = store.get('fd'); if (f2 && typeof f2 === 'object') store.set('fd', Object.assign({}, f2, { pad: 'sand9' })); }
   // электрощит: с резервом от генератора или без него
   ELV.gen = store.get('elv') !== 'off';
-  // прогоны свода — только пакет досок на гвоздях (решение заказчика)
+  // прогоны свода — пакет досок на гвоздях
   PUR.mode = 'boards';
-  // вид модели — как оставили в этом браузере: толщина стены и переключатели
+  // Настройки вида из хранилища браузера: толщина стены и положение переключателей.
   const vw = store.get('view');
   if (vw && typeof vw === 'object') {
     for (const k of VIEW_KEYS) if (typeof vw[k] === 'boolean') state[k] = vw[k];
@@ -14152,7 +14189,7 @@ function sheetPart(L) {
       p.emb.length ? p.emb.map(e => e.name).filter((v, i, a) => a.indexOf(v) === i).join('; ') : '—'])));
   o += `<p class="note">Стороны: первая — северная или западная. Высота — от стяжки ${EL(G.z0)} до низа балок ${EL(G.zTop)}: перегородку ставят до потолка, потолок подходит к ней. Длины — по каркасу, в углах перегородка, идущая с запада на восток, проходит насквозь.</p>`;
   o += '<h3>Пол под перегородками</h3>';
-  o += `<p>Перегородка ГКЛ стоит на стяжке: ${fmtN(Fl.h)}${NB}мм на ЭППС ${FND.xps}. Самая тяжёлая — ${Fl.worst.mark} (${packEsc(Fl.worst.name)}), ${fmtN(Fl.qk, 2)}${NB}кН/м${Fl.worst.tiles ? ', с плиткой' : ''}, расчётная ${fmtN(Fl.qd, 2)}. Стяжка под ней работает балкой на упругом основании. Считали худший случай: нарезной шов рядом с перегородкой со временем трескается насквозь, и плита у шва несёт груз краем — изгиб ${fmtN(Fl.sig, 2)}${NB}МПа при допустимых ${fmtN(Fl.R, 2)} (${fmtN(Fl.use * 100)}${NB}%), давление на ЭППС — ${fmtN(Fl.p, 1)}${NB}кПа при длительно допустимых ~${Fl.pR} (${fmtN(Fl.pUse * 100)}${NB}%); пока шов цел — ${fmtN(Fl.sig0, 2)}${NB}МПа и ${fmtN(Fl.p0, 1)}${NB}кПа. Утолщений бетоном под перегородками не нужно: ЭППС и стяжка — сплошные, подбетонка — без арматуры.</p>`;
+  o += `<p>Перегородка ГКЛ стоит на стяжке: ${fmtN(Fl.h)}${NB}мм на ЭППС ${FND.xps}. Самая тяжёлая — ${Fl.worst.mark} (${packEsc(Fl.worst.name)}), ${fmtN(Fl.qk, 2)}${NB}кН/м${Fl.worst.tiles ? ', с плиткой' : ''}, расчётная ${fmtN(Fl.qd, 2)}. Стяжка под ней работает балкой на упругом основании. Расчётный случай: нарезной шов рядом с перегородкой со временем трескается насквозь, и плита у шва несёт груз краем — изгиб ${fmtN(Fl.sig, 2)}${NB}МПа при допустимых ${fmtN(Fl.R, 2)} (${fmtN(Fl.use * 100)}${NB}%), давление на ЭППС — ${fmtN(Fl.p, 1)}${NB}кПа при длительно допустимых ~${Fl.pR} (${fmtN(Fl.pUse * 100)}${NB}%); пока шов цел — ${fmtN(Fl.sig0, 2)}${NB}МПа и ${fmtN(Fl.p0, 1)}${NB}кПа. Утолщений бетоном под перегородками не нужно: ЭППС и стяжка — сплошные, подбетонка — без арматуры.</p>`;
   o += `<p class="fp-muted">Принято: стяжка М200 — как бетон В15 (Rbt ${fmtN(GKL.scr.Rbt, 2)}${NB}МПа, γ ${fmtN(GKL.scr.gam, 1)}), E ${fmtN(GKL.scr.E)}${NB}МПа — в запас; постель ${fmtN(Fl.k)}${NB}МН/м³ — ЭППС (${GKL.scr.kXps}${NB}МН/м³) последовательно с основанием (${Fl.kB}${NB}МН/м³); плитка с клеем ${GKL.tileKg}${NB}кг/м² до ${fmtN(WZP.tileH / 1000, 1)}${NB}м, навесное — ${GKL.console}${NB}кг на метр там, где оно есть; γf 1,2 и 1,3. Шов стяжки под каждой перегородкой — нарезной, на треть толщины, в ${GKL.cut}${NB}мм от оси: дюбели ПН идут по оси и в шов не попадают. Сплошная стяжка — M = q/(4β), у треснувшего шва — полубесконечная балка с грузом у края: M = 0,32·q/β, давление 2·q·β.</p>`;
   o += '<h3>Как ставить</h3><ol class="fd-steps">' + [
     ['Когда', 'Стяжке — не меньше 28 суток; в доме +10 °C и выше, влажность не выше 70 %, штукатурка и стяжка сухие.'],
@@ -14864,7 +14901,7 @@ function projectChecks(L, cx) {
   add(ask, 'ask', 'Грунт', `Принят «${soil ? soil.name.toLowerCase() : cx.fd.soil}» без изысканий: шурф у ленты до подошвы ФБС — грунт и вода, по ним уточнить расчёт.`, 'fd:calc', 'Фундамент');
   add(ask, 'ask', 'Обмер ФБС', 'До пояса — обмер лент: грани, ширины, диагонали, высоты, положение внутренних. Расхождения — сначала в модель.', 'fd:plan', 'Фундамент');
   add(ask, 'ask', 'Опалубка пояса', `Ядро ${fmtN(FND.beltCore)} × ${fmtN(FND.belt)}, стенка блока принята ${fmtN(FND.beltT)}${NB}мм — снаружи выступает за ФБС. Если у ваших блоков другая — поправить модель.`, 'fd:n1', 'Фундамент');
-  add(ask, 'ask', 'Конструктору', 'Расчёты оценочные. Одним комплектом: пояс по ФБС, стяжка под перегородками ГКЛ, перемычки, пятки прогонов, тройные балки, узлы и крепёж кровли, отверстия в ФБС, узел стыка пола со стеной — ψ для теплозащиты пола (наш 2D-расчёт — в разделе «Фундамент и пол»).', 'roof:calc', 'Кровля');
+  add(ask, 'ask', 'Конструктору', 'Расчёты оценочные. Одним комплектом: пояс по ФБС, стяжка под перегородками ГКЛ, перемычки, пятки прогонов, тройные балки, узлы и крепёж кровли, отверстия в ФБС, узел стыка пола со стеной — ψ для теплозащиты пола (двумерный расчёт — в разделе «Фундамент и пол»).', 'roof:calc', 'Кровля');
   add(ask, 'ask', 'Дымоход', `Разделка ${STP.gap}${NB}мм до дерева — предварительно: проём в кровле и узел прохода — по инструкции выбранной системы.`, 'st:list', 'Печь и дымоход');
   add(ask, 'ask', 'Труба тёплого пола', `Повороты на плане — радиусом ${A.r}${NB}мм: труба 16 × 2 с таким допустимым радиусом по паспорту (обычно 5 диаметров).`, 'floor:schedule', 'Тёплый пол');
   add(ask, 'ask', 'Окна и двери', 'Ведомость — для бюджета; окончательные размеры — замер по готовым проёмам.', 'od:list', 'Окна и двери');
@@ -14913,7 +14950,7 @@ function setSheet(open) {
 }
 $('sheetClose').addEventListener('click', () => { setSheet(false); $('drawBtn').focus(); });
 // раздел расчётов из меню «Разделы» — в листе справа; листы-чертежи закрываются
-function openTab(t) { closePages(); state.tab = SHEETS[t] ? t : 'chk'; store.set('tab', state.tab); if (sheet.hidden) setSheet(true); else { sheetBody.scrollTop = 0; renderSheet(); } }
+function openTab(t) { closePages(); state.tab = SHEETS[t] ? t : 'chk'; sheet.dataset.section = state.tab; store.set('tab', state.tab); if (sheet.hidden) setSheet(true); else { sheetBody.scrollTop = 0; renderSheet(); } }
 const secChanged = () => {
   store.set('sec', state.sec);
   foundApp.setSec(state.sec); roofApp.setFound(state.sec, state.fd); msApp.setFound(state.sec, state.fd); odApp.setFound(state.sec, state.fd); estApp.setFound(state.sec, state.fd); planApp.setFound(state.sec, state.fd);
@@ -15394,8 +15431,7 @@ const packCx = () => {
 };
 $('packBtn').addEventListener('click', () => packDialog(packCx, $('drawBtn')));
 // ---------- перенос проекта: один файл — настройки фундамента и вида, свои цены, расходы и отметки плана ----------
-// Внутри Claude всё это и так хранится вместе со страницей; файл — чтобы перенести проект в другой браузер,
-// в скачанную копию или сохранить на всякий случай
+// Файл проекта служит для резервной копии и переноса данных между браузерами.
 const PROJ_APP = 'dom13x9';
 function projToast(msg) {
   let t = document.getElementById('projToast');
@@ -15446,7 +15482,12 @@ msApp.setFound(state.sec, state.fd); odApp.setFound(state.sec, state.fd);
 const drawMenu = $('drawMenu');
 const setDraw = open => {
   drawMenu.hidden = !open; $('drawBtn').setAttribute('aria-expanded', String(open));
-  if (open) { $('drawQ').value = ''; drawFilter(); (matchMedia('(pointer: fine)').matches ? $('drawQ') : drawMenu.querySelector('.mg button')).focus(); }
+  if (open) {
+    $('drawQ').value = '';
+    drawFilter();
+    const target = matchMedia('(pointer: fine)').matches ? $('drawQ') : firstDrawItem();
+    if (target) target.focus();
+  }
 };
 $('drawBtn').addEventListener('click', e => { e.stopPropagation(); setDraw(drawMenu.hidden); });
 drawMenu.addEventListener('click', e => {
@@ -15491,10 +15532,11 @@ function drawFilter() {
   }
   $('drawNone').hidden = any;
 }
+const firstDrawItem = () => drawMenu.querySelector('.mg:not([hidden]) button:not([hidden])');
 $('drawQ').addEventListener('input', drawFilter);
 $('drawQ').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { const b = [...drawMenu.querySelectorAll('.mg button')].find(x => !x.hidden && !x.closest('[hidden]')); if (b) { e.preventDefault(); b.click(); } }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); const b = [...drawMenu.querySelectorAll('.mg button')].find(x => x.offsetParent); if (b) b.focus(); }
+  if (e.key === 'Enter') { const b = firstDrawItem(); if (b) { e.preventDefault(); b.click(); } }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); const b = firstDrawItem(); if (b) b.focus(); }
 });
 document.addEventListener('pointerdown', e => { if (!drawMenu.hidden && !e.target.closest('#drawWrap')) setDraw(false); });
 drawMenu.addEventListener('keydown', e => {
@@ -15556,6 +15598,30 @@ houseGuide.addEventListener('cancel', () => {
   requestAnimationFrame(() => $('drawBtn').focus({ preventScroll: true }));
 });
 showInitialHouseGuide();
+
+function sectionPath() {
+  const path = sheet.hidden ? [] : ['tab:' + state.tab];
+  if (pageStack.length) return path.concat(pageStack[0].from, pageStack.map(entry => entry.to));
+  const k = topPage();
+  return k ? path.concat(k) : path;
+}
+function showSectionPath(next) {
+  if (houseGuide.open) houseGuide.close();
+  if (!drawMenu.hidden) setDraw(false);
+  const old = sectionPath();
+  let shared = 0;
+  while (shared < old.length && shared < next.length && old[shared] === next[shared]) shared++;
+  for (const key of old.slice(shared).reverse()) {
+    if (key.startsWith('tab:')) setSheet(false);
+    else PAGES[key].app.close();
+  }
+  for (let i = shared; i < next.length; i++) {
+    const key = next[i];
+    if (key.startsWith('tab:')) openTab(key.slice(4));
+    else if (PAGES[key]) openPage(key, null, next[i - 1]);
+  }
+}
+bindSectionHistory([sheet, ...Object.values(PAGES).map(p => $(p.root))], sectionPath, showSectionPath);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureLabels(); requestRender(); });
 })();
 </script>

@@ -1,6 +1,6 @@
 // ---------- смета на весь дом: лист поверх модели ----------
-// Количества — из модели, цены — каталог ESTP с вашими правками. Правки цен и выбор «бригада / сами» хранятся
-// в базе страницы (если её открыли в Claude), иначе — в этом браузере.
+// Количество материалов берётся из модели, цены — из каталога ESTP с поправками из сметы. Правки цен и выбор «бригада / сами» хранятся
+// в базе страницы, если она доступна, или в хранилище браузера.
 function initEstimate(deps = {}) {
   const F = ruFmt;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,7 +11,7 @@ function initEstimate(deps = {}) {
   let T = WALL_T, model = null, fd = null, est = null, tot = null, mode = 'sum', standalone = false;
   let sec = { f: 100, g: 500, rows: 2 }, fopt = {};
   // правки: ov[key] = { p, w }; opts: бригада по этапам, кровля
-  let ov = {}, opts = { cover: 'prof', sewer: 'bio', crew: Object.fromEntries(EST_STAGES.map(s => [s.id, false])), v: 70 };   // ред. 70: заказчик всё делает сам с друзьями
+  let ov = {}, opts = { cover: 'prof', sewer: 'bio', crew: Object.fromEntries(EST_STAGES.map(s => [s.id, false])), v: 70 };   // По умолчанию все этапы выполняются своими силами.
   let store = 'local', dbx = null, readOnly = false;
   // факт: чеки и оплаты по этапам — в базе страницы (по документу на расход), иначе — в этом браузере
   let facts = [], factDel = null, fForm = { st: 'zero', kind: 'mat', d: '' };
@@ -45,7 +45,7 @@ function initEstimate(deps = {}) {
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem('dom13x9:' + k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('dom13x9:' + k, JSON.stringify(v)); } catch (e) { /* без памяти */ } } };
   const cleanOpts = o => {
-    // правки до ред. 70 — по старому умолчанию «всё бригадой»: заказчик решил всё делать сам, поэтому один раз — всё сами
+    // В старых сметах бригада была выбрана для всех этапов. При переносе настройки сбрасываются один раз.
     const fresh = o && o.v >= 70;
     const crew = Object.fromEntries(EST_STAGES.map(s => [s.id, fresh && o.crew && typeof o.crew[s.id] === 'boolean' ? o.crew[s.id] : false]));
     return { cover: 'prof', sewer: 'bio', crew, v: 70 };
@@ -139,7 +139,7 @@ function initEstimate(deps = {}) {
       : 'Ваши цены сохраняются в этом браузере.';
   }
   renderStore();
-  // база страницы — только если её открыли в Claude; иначе остаёмся на браузере
+  // Без доступа к базе страницы смета хранится в браузере.
   (async () => {
     try {
       if (!window.claude || typeof window.claude.use !== 'function') return;
@@ -375,7 +375,7 @@ function initEstimate(deps = {}) {
       const v = id => root.querySelector('#' + id), msg = v('efMsg');
       const f = cleanFact({ d: v('efD').value, st: v('efSt').value, kind: v('efK').value, t: v('efT').value.trim(), shop: v('efShop').value.trim(), s: Number(String(v('efS').value).replace(',', '.')) });
       if (!f) { msg.textContent = 'Впишите сумму больше нуля.'; v('efS').focus(); return; }
-      b.disabled = true; msg.textContent = 'Сохраняю…';
+      b.disabled = true; msg.textContent = 'Сохранение…';
       fForm = { st: f.st, kind: f.kind, d: f.d };
       addFact(f).then(ok => { if (!ok) { b.disabled = false; msg.textContent = 'Не сохранилось — попробуйте ещё раз.'; return; } rerender();
         const m2 = root.querySelector('#efMsg'); if (m2) { m2.textContent = `Добавлено: ${R(f.s)} ₽.`; root.querySelector('#efT').focus(); } });
