@@ -4,7 +4,7 @@
 
 A single-storey house model for Russia’s Kaliningrad region. The living room and kitchen share a vaulted ceiling, while the other rooms sit below an unheated attic. The roof sections show how the two parts fit together.
 
-[Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
+[Open the 3D model](https://sotkai.github.io/house-13x9-cis/) · [Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
 
 ## Inside the model
 
@@ -27,6 +27,8 @@ All ten loops are shown from above. Follow the pipes from the boiler room throug
 The yellow rafter sits on the south slope at the west gable. Its cut sheet shows a 5,640 mm blank, a 68° end cut measured from the edge, and a 160 mm seat cut where it rests on the wall plate.
 
 ## Open the model
+
+On the start screen, choose **Стройка за минуту** to watch the entire build or **Прогулка по дому** to walk in from the porch. To return to the guide, choose **Разделы → С чего начать**.
 
 Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. The interface is in Russian. If WebGL is unavailable, the drawings and cost estimate remain accessible.
 

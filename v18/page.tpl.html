@@ -2031,6 +2031,93 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
 
 </style>
 
+<style>
+.house-guide {
+  box-sizing: border-box; position: fixed; inset: 0; margin: 0; width: 100%; max-width: none;
+  height: 100%; max-height: none; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain;
+  background: #f6f5ef; color: #203830; font-family: var(--font-ui); color-scheme: light;
+}
+.house-guide::backdrop { background: #f6f5ef; }
+.guide-wrap { width: min(1140px, 100%); margin: auto; padding: clamp(20px, 4vw, 58px); box-sizing: border-box; }
+.guide-brand { display: flex; align-items: center; gap: 13px; padding-bottom: 17px; border-bottom: 1px solid #bdc8bf; }
+.guide-brand strong { font: 750 21px/1 var(--font-display); letter-spacing: .12em; }
+.guide-brand span { border-left: 1px solid #b3bdb4; padding-left: 13px; color: #52665b; font-size: 13px; }
+.guide-hero { position: relative; isolation: isolate; overflow: hidden; margin: 24px 0 27px; padding: clamp(28px, 4vw, 52px);
+  background: radial-gradient(ellipse at 80% 45%, #45685b, #284c40 45%, #173b30 85%); color: #fffcef; border-radius: 14px; }
+.guide-hero h1 { margin: 0; color: inherit; font: 700 clamp(38px, 5.4vw, 74px)/1 var(--font-display); letter-spacing: -.065em; }
+.guide-hero img { position: absolute; z-index: -1; right: 0; top: 50%; transform: translateY(-50%); width: 51%; height: auto; }
+.guide-main { margin-top: 22px; border: none; border-radius: 7px; background: #f8edc5; color: #213c32; font: 650 15px var(--font-ui); min-height: 46px; padding: 0 21px; cursor: pointer; }
+.guide-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.guide-choice { display: grid; grid-template-columns: 1fr auto; text-align: left; align-content: start; gap: 8px 12px;
+  padding: 22px; border: 1px solid #bec9bd; border-radius: 10px; color: #183c30; background: #fdfcf7; cursor: pointer; }
+.guide-choice strong { font: 700 clamp(18px, 2vw, 24px)/1.2 var(--font-display); }
+.guide-choice span { grid-column: 1 / -1; color: #435c4d; font: 400 15px/1.48 var(--font-ui); }
+.guide-choice i { font: normal 21px/1 var(--font-ui); }
+.guide-choice:hover { background: #eaf0e6; }
+.guide-wrap button:focus-visible { outline: 3px solid #d4a21d; outline-offset: 3px; }
+.guide-map { margin: 0 0 26px; }
+.guide-map h2 { margin: 0 0 14px; font: 700 clamp(25px, 3vw, 36px)/1.15 var(--font-display); }
+.guide-map .guide-choice { width: 100%; }
+.guide-reference { margin-top: 16px; border-block: 1px solid #bdc8bf; }
+.guide-reference summary { cursor: pointer; padding: 13px 0; font: 650 16px/1.4 var(--font-ui); }
+.guide-reference summary:focus-visible { outline: 2px solid #936209; outline-offset: 2px; }
+.guide-reference ul { margin: 0 0 14px; padding-left: 1.3em; color: #304a3d; font: 400 15px/1.5 var(--font-ui); }
+.guide-reference li + li { margin-top: 6px; }
+.guide-note { margin: 19px 0 0; color: #52665b; font: 400 14px/1.5 var(--font-ui); }
+@media(max-width:650px) {
+  .guide-hero { padding: 23px; margin: 17px 0 14px; }
+  .guide-hero img { display: block; position: static; width: min(100%,390px); margin: 0 auto; transform: none; }
+  .guide-main { width: 100%; margin-top: 0; }
+  .guide-modes { grid-template-columns: 1fr; gap: 10px; }
+  .guide-choice { padding: 16px; gap: 5px 10px; }
+  .guide-note { margin-top: 14px; }
+}
+@media print { .house-guide { display:none !important; } }
+</style>
+<dialog class="house-guide" id="houseGuide" aria-labelledby="guideTitle">
+  <div class="guide-wrap">
+    <div class="guide-brand"><strong>SOTKAI</strong><span>Интерактивная модель дома</span></div>
+    <div class="guide-hero">
+      <h1 id="guideTitle">Дом 13×9</h1>
+      <img src="__GUIDE_HOUSE__" alt="Одноэтажный дом с двускатной крышей, вид со стороны крыльца" width="1000" height="500">
+      <button class="guide-main" type="button" id="guideModel">Открыть модель</button>
+    </div>
+    <section class="guide-map" aria-labelledby="guideMapTitle">
+      <h2 id="guideMapTitle">Куда нажимать</h2>
+      <div class="guide-modes">
+        <button class="guide-choice" type="button" id="guideView">
+          <strong>Вид</strong><i aria-hidden="true">→</i>
+          <span>Нажмите «Размеры», чтобы показать или скрыть размерные линии. Так же переключаются подписи комнат, мебель и крыша.</span>
+        </button>
+        <button class="guide-choice" type="button" id="guideSections">
+          <strong>Разделы</strong><i aria-hidden="true">→</i>
+          <span>Здесь чертежи и расчёты. Чтобы узнать длину петель, в группе «Инженерия» откройте «Тёплый пол» → «Ведомость». На телефоне листайте вкладки влево и вправо.</span>
+        </button>
+        <button class="guide-choice" type="button" id="guideStages">
+          <strong>Стройка за минуту</strong><i aria-hidden="true">→</i>
+          <span>Посмотрите всю стройку от фундамента до готового дома. Стрелками можно листать шаги, кнопкой «Сделано» — отмечать выполненные работы.</span>
+        </button>
+        <button class="guide-choice" type="button" id="guideWalk">
+          <strong>Прогулка по дому</strong><i aria-hidden="true">→</i>
+          <span>Начните у крыльца. Нажмите на пол там, куда хотите пройти.</span>
+        </button>
+      </div>
+      <details class="guide-reference">
+        <summary>Где найти щит, раскрой, смету и план работ</summary>
+        <ul>
+          <li><b>Щит в 3D.</b> В «Разделах» выберите «Инженерия» → «Электрощит» → «3D».</li>
+          <li><b>Раскрой стропил.</b> В «Разделах» откройте «Кровля» → «Кровля и разрезы» → «Раскрой».</li>
+          <li><b>Расходы и сроки.</b> Сверху откройте «Смета» для цен и расходов или «План работ» для закупок и отметок. На телефоне он подписан «План».</li>
+          <li><b>Внизу модели</b> переключайтесь между «3D», планом «2D», сетями и участком. Для прогулки нажмите на значок идущего человека.</li>
+          <li><b>Этапы стройки.</b> На телефоне нажмите внизу «Дом», затем название этапа. На компьютере выберите этап в нижней панели.</li>
+          <li><b>Сохранение и печать.</b> Откройте «Разделы» и найдите группу «Итог».</li>
+        </ul>
+      </details>
+    </section>
+    <p class="guide-note">Стрелка вверху слева вернёт из чертежа к дому. Чтобы снова открыть инструкцию, нажмите «Разделы» → «С чего начать».</p>
+  </div>
+</dialog>
+
 <div class="app" id="app">
   <canvas id="scene" aria-label="3D-модель дома 13 на 9 метров"></canvas>
   <div class="labels" id="labels" aria-hidden="true"></div>
@@ -2057,6 +2144,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
           <button type="button" role="menuitem" data-open="est" data-k="цены стоимость деньги материалы бригада">Смета</button>
           <button type="button" role="menuitem" data-open="plan" data-k="график сроки этапы календарь">План работ</button>
         </div>
+        <div class="mg" role="group" aria-label="Знакомство с домом"><button type="button" role="menuitem" id="guideAgain" data-k="инструкция помощь прогулка стройка">С чего начать</button></div>
         <div class="mg" role="group" aria-labelledby="mgF"><span class="mg-h" id="mgF">Фундамент</span>
           <button type="button" role="menuitem" id="fdBtn" aria-controls="fdApp">Фундамент и пол</button>
           <button type="button" role="menuitem" data-tab="sec">Проходы через ленты</button>
@@ -3333,7 +3421,7 @@ function initRoofDrawing() {
   const okMark = ok => (ok ? '<b class="ok">✓</b>' : '<b class="bad">✗</b>');
   function calcHtml() {
     const cc = rf.calc[cover], L = ROOF.load, cov = COV();
-    let h = `<h2>Нагрузки</h2><p>Снег — II район, ${F(L.sg, 1)} кПа; на подветренном скате при уклоне 20–30° коэффициент ${F(L.mu, 2)} (СП 20.13330, прил. Б). Ветер — по Балтийску, III район, ${F(L.w0, 2)} кПа: с запасом для всей области.</p>`;
+    let h = `<h2>Нагрузки</h2><p>Снег — II район, ${F(L.sg, 1)} кПа; на подветренном скате при уклоне 20–30° коэффициент ${F(L.mu, 2)} (СП 20.13330, прил. Б). В расчёте принят III ветровой район, ${F(L.w0, 2)} кПа.</p>`;
     h += table(['Нагрузка', { t: 'Норм., кПа', n: 1 }, { t: 'Расч., кПа', n: 1 }], [
       [`Покрытие «${cov.name}» и стропила, по скату`, N(cc.gCold, 2), N(cc.gCold * L.gfG, 2)],
       ['То же со сводом: минвата 250, пароизоляция, потолок — в запас, как под доску', N(cc.gVault, 2), N(cc.gVault * L.gfG, 2)],
@@ -4316,7 +4404,7 @@ function initFoundDrawing() {
     h += `<p>${fd.worst.ok ? `Основание держит с запасом: самая нагруженная — ${esc(fd.worst.name.toLowerCase())} лента, ${F(fd.worst.use * 100)} % от R.` : `<b class="bad">Давление больше R</b> под ${esc(fd.worst.name.toLowerCase())} лентой. Нужен геолог или уширение подошвы.`} Больше половины давления — вес самих блоков, дом из пеноблока даёт около ${F(fd.worst.N / (fd.worst.N + fd.worst.G) * 100)} %. Осадку без геологии не посчитать: нужны слои грунта, их сжимаемость и уровень воды (СП 22.13330). Сколько добавит дом и одинаково ли под всеми лентами — покажет только расчёт по данным участка.</p>`;
     // пучение
     h += '<h2>Морозное пучение</h2>';
-    h += `<p>Нормативная глубина промерзания — ${F(fd.dfn, 2)} м (СП 22.13330: ${F(so.d0, 2)} × √${F(FND.Mt, 1)} для грунта «${esc(so.short)}»; ${F(FND.Mt, 1)} — сумма отрицательных среднемесячных температур Калининграда по СП 131.13330.2025, табл. 7.1: ${CLIMATE.month.map((t, i) => [t, i]).filter(([t]) => t < 0).map(([t, i]) => `${['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'][i]} ${F(t, 1).replace('-', '−')}`).join(', ')}; для Балтийска — см. примечание о климате в «Отоплении»). У отапливаемого дома с полом по грунту — ${F(fd.df, 2)} м. Подошва на ${F(fd.d, 2)} м — ниже ${fd.d > fd.dfn ? 'не только расчётной, но и нормативной глубины, то есть и зимой до отопления' : 'расчётной глубины'}: снизу на подошву пучение не действует.</p>`;
+    h += `<p>Нормативная глубина промерзания — ${F(fd.dfn, 2)} м (СП 22.13330: ${F(so.d0, 2)} × √${F(FND.Mt, 1)} для грунта «${esc(so.short)}»; ${F(FND.Mt, 1)} — сумма отрицательных среднемесячных температур Калининграда по СП 131.13330.2025, табл. 7.1: ${CLIMATE.month.map((t, i) => [t, i]).filter(([t]) => t < 0).map(([t, i]) => `${['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'][i]} ${F(t, 1).replace('-', '−')}`).join(', ')}; см. примечание о климате в «Отоплении»). У отапливаемого дома с полом по грунту — ${F(fd.df, 2)} м. Подошва на ${F(fd.d, 2)} м — ниже ${fd.d > fd.dfn ? 'не только расчётной, но и нормативной глубины, то есть и зимой до отопления' : 'расчётной глубины'}: снизу на подошву пучение не действует.</p>`;
     if (fd.hv.tau) {
       h += table(['Наружная лента', { t: 'Сила пучения, кН/м', n: 1 }, { t: 'Держит, кН/м', n: 1 }, ''],
         fd.strips.filter(s => s.outer).map(s => [esc(s.name), N(s.heaveF, 1), N(s.heaveHold, 1), okMark(s.heaveOk)]));
@@ -6237,7 +6325,7 @@ function initPanel() {
     <main class="fp-main">
       <div class="fp-card el-card" id="elSheetCard"><div class="el-sheet" id="elSheet" tabindex="0" aria-label="Однолинейная схема щита, прокручивается вбок"></div><div class="fp-legend" id="elLegend"></div><p class="fp-caption" id="elCaption"></p></div>
       <div class="fp-card el-card" id="elWireCard" hidden><h2 class="el-wh">Что куда подключается в щите</h2><p class="fp-muted el-whint">Нажмите на аппарат или провод — останется только связанное с ним.</p><div class="el-wire" id="elWire" tabindex="0" aria-label="Схема подключения щита"></div><div class="fp-legend" id="elWireLegend"></div><p class="fp-caption" id="elWireCaption"></p></div>
-      <div class="fp-card el-card p3d-card" id="el3dCard" hidden><div class="p3d" id="el3d"></div><div class="p3d-bar"><p class="p3d-info" id="el3dInfo"></p><span class="p3d-btns"><button type="button" class="chip" id="el3dPan" aria-pressed="false">Двигать</button><button type="button" class="chip" id="el3dIn" aria-label="Приблизить">+</button><button type="button" class="chip" id="el3dOut" aria-label="Отдалить">−</button><button type="button" class="chip" id="el3dReset">Вернуть вид</button></span></div></div>
+      <div class="fp-card el-card p3d-card" id="el3dCard" hidden><div class="p3d" id="el3d"></div><div class="p3d-bar"><p class="p3d-info" id="el3dInfo"></p><span class="p3d-btns"><button type="button" class="chip" id="el3dPan" aria-pressed="false">Двигать</button><button type="button" class="chip" id="el3dIn" aria-label="Приблизить">+</button><button type="button" class="chip" id="el3dOut" aria-label="Отдалить">−</button><button type="button" class="chip" id="el3dReset">Вернуть вид</button></span></div><details class="fp-muted"><summary>Управление 3D</summary><p>Проведите одним пальцем, чтобы повернуть щит. Двумя пальцами можно сдвигать и приближать модель. На компьютере перетаскивайте левой кнопкой для поворота, правой для сдвига. Колесо меняет масштаб.</p></details></div>
       <div class="fp-card fp-tables" id="elTables"></div>
     </main>
     <aside class="fp-aside">
@@ -7398,7 +7486,7 @@ function initPanel() {
   }
   // ---- 3D: тот же щит, что в «Сборке», объёмом ----
   let v3 = null, v3P = null;
-  const info3 = q => { by('el3dInfo').innerHTML = q ? `<b>${esc(q.t)}</b><span>${esc(q.s || '')}</span>` : '<b>Нажмите на аппарат</b><span>Один палец — крутить (с «Двигать» — двигать щит), двумя пальцами — двигать и приближать. Мышью: правая кнопка — двигать, колесо — приблизить.</span>'; };
+  const info3 = q => { by('el3dInfo').innerHTML = q ? `<b>${esc(q.t)}</b><span>${esc(q.s || '')}</span>` : '<b>Нажмите на аппарат</b>'; };
   function show3d() {
     if (v3 && v3P === P) return;
     hide3d(); v3P = P;
@@ -9725,7 +9813,6 @@ const estApp = initEstimate({ sleeves: sleevesNow });
 const planApp = initPlan({ snapshot: () => estApp.snapshot(), sleeves: sleevesNow });
 const app = $('app'), canvas = $('scene'), labelsEl = $('labels'), panel = $('panel'), header = document.querySelector('.top');
 
-if (typeof THREE === 'undefined') { fail('Не удалось загрузить 3D-движок. Обновите страницу.'); return; }
 // без 3D (нет WebGL) — страница со всеми листами: чертежи, расчёты, смета и план работ работают и так
 function fail(msg) {
   app.hidden = true;
@@ -9775,12 +9862,13 @@ const fmtA = v => ruFmt(v, 2);
 const fmtN = (v, d = 0) => ruFmt(v, d).replace(/\s/g, NB);
 
 // ---------- состояние ----------
-const state = { T: WALL_T, walk: false, mode: '3d', variant: 'fbs', dims: true, areas: true, names: true, cut: true, roof: false, nets: true, fbs: true, furn: true, plumb: true, netView: 'k', touched: false, stage: 'ready',
+const narrowView = matchMedia('(max-width: 600px)');
+const state = { T: WALL_T, walk: false, mode: '3d', variant: 'fbs', dims: !narrowView.matches, areas: true, names: true, cut: true, roof: false, nets: !narrowView.matches, fbs: true, furn: true, plumb: true, netView: 'k', touched: false, stage: 'ready',
   sec: { f: 100, g: 500, rows: 2 }, fd: Object.assign({}, FD_DEF), tab: 'chk', pie: 0, sub: {} };
 const top = () => state.mode !== '3d';   // план, схема сетей и участок — вид сверху
 // высота стен в модели: с крышей — полная, иначе срез 1,5 м или полная; на плане — срез
 const wallH = () => (state.walk ? layout.sys.roof.z.ceil * MM : state.roof && state.mode === '3d' ? H_FULL : (state.cut || top()) ? H_CUT : H_FULL);
-const VIEW_KEYS = ['dims', 'areas', 'names', 'cut', 'roof', 'fbs', 'furn', 'plumb'];
+const VIEW_KEYS = ['dims', 'areas', 'names', 'cut', 'roof', 'fbs', 'furn', 'plumb', 'nets'];
 const saveView = () => store.set('view', Object.fromEntries([['T', state.T], ...VIEW_KEYS.map(k => [k, state[k]])]));
 // разрез ленты для проверки гильз запоминается в браузере
 const store = {
@@ -10105,6 +10193,7 @@ function packDialog(getCx, back) {
 // ---------- конец комплекта ----------
 
 // ---------- three.js ----------
+if (typeof THREE === 'undefined') { fail('Не удалось загрузить 3D-движок. Обновите страницу.'); return; }
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -12842,6 +12931,9 @@ function makeLabel(kind, html, pos, prio, line) {
   labelsEl.appendChild(el);
   return { el, kind, pos, prio, line, isDim: kind.startsWith('dim'), cands: [0], w: 0, h: 0, shown: false };
 }
+function compactHomeView() {
+  return narrowView.matches && state.mode === '3d' && state.stage === 'ready' && !state.dims && !state.nets;
+}
 function rebuildLabels() {
   labelsEl.textContent = '';
   items = [];
@@ -12906,14 +12998,14 @@ function rebuildLabels() {
       items.push(it);
     }
   }
-  if (state.fbs) {
+  if (state.fbs && state.dims) {
     const cs = L.strips.find(t => t.id === 'cross'), ls = L.strips.find(t => t.id === 'long');
     const a1 = v(0, -0.48, -0.45), b1 = v(cs.x0 * MM, -0.48, -0.45);
     items.push(makeLabel('dim f', fmtMM(cs.x0), v(cs.x0 * MM / 2, -0.45, -0.45), 1.25, [a1, b1]));
     const a2 = v(W + 0.45, -0.48, ls.y1 * MM), b2 = v(W + 0.45, -0.48, H);
     items.push(makeLabel('dim f', fmtMM(L.H - ls.y1), v(W + 0.45, -0.45, (ls.y1 * MM + H) / 2), 1.25, [a2, b2]));
   }
-  if (state.nets) {
+  if (state.nets || nets) {
     const u = L.utils, plan = top(), Hw = wallH();
     const mark = (net, text, x, y, h3, prio) => {
       const it = makeLabel('net ' + net, text, v(x * MM, plan ? 0.05 : h3, y * MM), prio);
@@ -12936,7 +13028,7 @@ function rebuildLabels() {
       items.push(makeLabel('net ' + ln.net, txt, v((x + dx) * MM, -0.45, (y + 260) * MM), 0.46));
     }
     if (nets) netsLabels(L, v);
-    u.dims.forEach((d, i) => {
+    if (state.dims || nets) u.dims.forEach((d, i) => {
       if (hidNet.has(i) || (nets && (!d.ext || d.net !== sel))) return;
       const yy = d.ext ? -0.48 : 0.02;
       const a = v(d.a[0] * MM, yy, d.a[1] * MM), b = v(d.b[0] * MM, yy, d.b[1] * MM);
@@ -12944,7 +13036,7 @@ function rebuildLabels() {
       items.push(makeLabel('dim ' + d.net, fmtMM(d.len), mid, 1.8 + (20000 - d.len) / 1e7, [a, b]));
     });
   }
-  if (state.names && state.plumb && !nets) {
+  if (state.names && state.plumb && !nets && !compactHomeView()) {
     // котлы, аккумулятор, машины и рукомойник подписаны: сверху они похожи на коробки
     const plan = top(), Hw = wallH();
     for (const f of L.furniture || []) if (f.label) {
@@ -13323,8 +13415,11 @@ function fit() {
   if (state.mode === '3d') {
     // на узком вертикальном экране дом поворачиваем углом к зрителю — он выше и крупнее; на широком — как раньше
     const port = fa.h > fa.w * 1.15;
-    view.theta = port ? -0.8 : -0.42; view.phi = port ? 0.86 : 0.8; view.r = 40;
     const st = stageNow(), rz = layout.sys.roof.z;
+    const compact = port && compactHomeView();
+    view.theta = compact ? -0.96 : port ? -0.8 : -0.42;
+    view.phi = compact ? 0.72 : port ? 0.86 : 0.8;
+    view.r = 40;
     const hTop = st === 'fnd' ? 0 : st === 'ready' ? wallH() : rz.top * MM, W = FOUND.W * MM, H = FOUND.H * MM, pts = [];
     const P = (x, y, z) => pts.push(new THREE.Vector3(x, y, z));
     const yLo = st === 'fnd' ? stageFd().z.sole * MM : -0.5;
@@ -13339,14 +13434,16 @@ function fit() {
     if (st === 'ready') {
       const pr = layout.porch;
       P(pr.x0 * MM, -0.5, H + 1.9); P(pr.x1 * MM, -0.5, H + 1.9);
-      P(0, -0.5, H + SOUTH_OFF + 0.35); P(W, -0.5, H + SOUTH_OFF + 0.35);
-      P(-ODIM_OFF - 0.35, -0.5, 0); P(-ODIM_OFF - 0.35, -0.5, H);
-      P(W + 0.9, -0.5, H * 0.75);
+      if (!compact) {
+        P(0, -0.5, H + SOUTH_OFF + 0.35); P(W, -0.5, H + SOUTH_OFF + 0.35);
+        P(-ODIM_OFF - 0.35, -0.5, 0); P(-ODIM_OFF - 0.35, -0.5, H);
+        P(W + 0.9, -0.5, H * 0.75);
+      }
     }
     for (let i = 0; i < 6; i++) {
       updateCamera();
       let b = screenBox(pts);
-      view.r = Math.min(160, Math.max(6, view.r * Math.max((b.x1 - b.x0) / (fa.w * 0.94), (b.y1 - b.y0) / (fa.h * 0.86))));
+      view.r = Math.min(160, Math.max(6, view.r * Math.max((b.x1 - b.x0) / (fa.w * (compact ? 0.91 : 0.94)), (b.y1 - b.y0) / (fa.h * 0.86))));
       updateCamera();
       b = screenBox(pts);
       pan(fa.x + fa.w / 2 - (b.x0 + b.x1) / 2, fa.y + fa.h * 0.52 - (b.y0 + b.y1) / 2);
@@ -13965,7 +14062,7 @@ function sheetHeat(L) {
     h.loss.map(l => tr([l.name, N(l.parts.wall + l.parts.win + l.parts.int), N(l.parts.cf), N(l.parts.air), N(l.q)])));
   { const v = L.sys.vent; o += `<p class="note">«Итого» больше суммы трёх столбцов на 10${NB}% — это запас на неучтённые мостики холода и неплотности.</p>`;
   o += `<p class="note">«Воздух» — подогрев притока: он приходит из рекуператора уже ${v.tSup > 0 ? '+' : ''}${fmtN(v.tSup, 1)}${NB}°C при ${String(CLIMATE.tOut).replace('-', '−')}${NB}°C на улице (отдача ~${Math.round(v.mvhr.eta * 100)}${NB}%). Без рекуператора на это уходило бы в ${fmtN((20 - CLIMATE.tOut) / (20 - v.tSup), 0)} раза больше.</p>`; }
-  o += `<p class="note">Оценка: ${String(CLIMATE.tOut).replace('-', '−')}${NB}°C — холодная пятидневка 0,92, отопительный период ${CLIMATE.days} суток при +${fmtN(CLIMATE.tAvg, 1)}${NB}°C (СП 131.13330.2025, ${CLIMATE.city}). Участок — в ${CLIMATE.site === 'Балтийск' ? 'Балтийске' : CLIMATE.site}: его в таблицах СП нет, и по п. 4.1 для прибрежных пунктов, которых нет в таблицах, климатические данные определяют по данным Росгидромета — Калининградского ЦГМС. До такого запроса расчёт — по Калининграду: у моря зимы обычно мягче, так что по морозу и промерзанию это скорее в запас; ветер сильнее — ветровой район для кровли и так взят III.</p>`;
+  o += `<p class="note">Оценка: ${String(CLIMATE.tOut).replace('-', '−')}${NB}°C — холодная пятидневка 0,92, отопительный период ${CLIMATE.days} суток при +${fmtN(CLIMATE.tAvg, 1)}${NB}°C (СП 131.13330.2025, ${CLIMATE.city}). Для предварительной оценки использованы данные Калининграда. Для прибрежного участка, которого нет в таблицах СП, уточните климатические данные в Калининградском ЦГМС.</p>`;
   return o;
 }
 
@@ -14801,7 +14898,7 @@ function renderSheet() {
 }
 function sourcesHtml() {
   const hh = layout.sys.heat, fn = floorNorm(layout, state.sec.f);
-  return `<h3>Нормы</h3><p class="note">СП 131.13330.2025 (климат Калининграда: пятидневка ${String(CLIMATE.tOut).replace('-', '−')}${NB}°C, отопительный период ${CLIMATE.days} суток при +${fmtN(CLIMATE.tAvg, 1)}${NB}°C, за год +${fmtN(CLIMATE.tYear, 1)}${NB}°C, по месяцам — табл. 7.1, один источник и для промерзания, и для календаря работ; Балтийска в таблицах нет — по п. 4.1 данные для него дают по Росгидромету; действует с 9 сентября 2025 года вместо ред. 2020), ` +
+  return `<h3>Нормы</h3><p class="note">СП 131.13330.2025 (климат Калининграда: пятидневка ${String(CLIMATE.tOut).replace('-', '−')}${NB}°C, отопительный период ${CLIMATE.days} суток при +${fmtN(CLIMATE.tAvg, 1)}${NB}°C, за год +${fmtN(CLIMATE.tYear, 1)}${NB}°C, по месяцам — табл. 7.1, один источник и для промерзания, и для календаря работ; данные для прибрежных пунктов вне таблиц уточняют по Росгидромету (п. 4.1); действует с 9 сентября 2025 года вместо ред. 2020), ` +
     `СП 50.13330.2024 (теплозащита: требуемые R — по табл. 3, ГСОП ${fmtN(hh.gsop)}; пол по грунту — по п. Г.7: зоны по табл. Г.3 с ЭППС ${FND.xps} и потери в стыке со стеной ψ ≈ ${fmtN(fn.psi, 2)}${NB}Вт/(м·°C) на периметр ${fmtN(fn.P)}${NB}м — приведённое R всего пола ${fmtN(fn.R, 2)} при требуемых ${fmtN(fn.Rtr, 2)}, а с ГСОП за год — ${fmtN(fn.RtrY, 2)}), ` +
     'СП 55.13330.2016 (одноквартирные дома), ' +
     'СП 60.13330.2020 (отопление, температура пола), EN 1264 (теплоотдача пола), СП 7.13130.2013 (дымоходы печей), СП 32.13330.2018 (канализация), СП 31.13330 (водопровод), ПУЭ 7-е изд., ГОСТ Р 50571-7-701-2013, ' +
@@ -14949,12 +15046,12 @@ $('reset2').addEventListener('click', () => fit());
 const toggle = (id, key, after) => $(id).addEventListener('click', () => {
   state[key] = !state[key]; setPressed($(id), state[key]); if (VIEW_KEYS.includes(key)) saveView(); after(); requestRender();
 });
-toggle('cDims', 'dims', () => { rebuildGeometry(); dimsMesh.visible = odimsMesh.visible = state.dims; rebuildLabels(); });
+toggle('cDims', 'dims', () => { rebuildGeometry(); dimsMesh.visible = odimsMesh.visible = state.dims; rebuildLabels(); if (!state.touched) fit(); });
 toggle('cAreas', 'areas', rebuildLabels);
 toggle('cNames', 'names', rebuildLabels);
 toggle('cCut', 'cut', () => { rebuildGeometry(); rebuildLabels(); });
 toggle('cRoof', 'roof', () => { rebuildGeometry(); rebuildLabels(); if (!state.touched) fit(); });
-toggle('cNets', 'nets', () => { netsGroup.visible = state.nets || state.mode === 'nets'; renderLegend(); rebuildLabels(); });
+toggle('cNets', 'nets', () => { netsGroup.visible = state.nets || state.mode === 'nets'; renderLegend(); rebuildLabels(); if (!state.touched) fit(); });
 toggle('cFbs', 'fbs', () => { fbsGroup.visible = state.fbs; rebuildLabels(); });
 toggle('cFurn', 'furn', () => { rebuildGeometry(); rebuildLabels(); });
 toggle('cPlumb', 'plumb', () => { rebuildGeometry(); rebuildLabels(); });
@@ -15060,7 +15157,7 @@ $('stPlay').addEventListener('click', () => {
   if (playT) { playStop(); return; }
   stPickOpen(false); $('buyCard').hidden = true;
   const n = STAGES.reduce((s, [st]) => s + stageSteps(st).length, 0);
-  setStage('fnd'); setPressed($('stPlay'), true); $('stPlay').textContent = '❚❚ Стоп';
+  state.sub.fnd = 0; setStage('fnd'); setPressed($('stPlay'), true); $('stPlay').textContent = '❚❚ Стоп';
   playT = setInterval(() => { if (state.mode !== '3d' || state.stage === 'ready') { playStop(); return; } pieGo(1); }, Math.max(450, Math.round(60000 / n)));
 });
 document.querySelector('.pie-t').addEventListener('click', e => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('open'); });
@@ -15128,7 +15225,7 @@ function setMenu(open) {
 $('menuBtn').addEventListener('click', () => setMenu(panel.hidden));
 $('closeBtn').addEventListener('click', () => { setMenu(false); $('menuBtn').focus(); });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || $('houseGuide').open) return;
   if (state.walk) { walkStop(); return; }
   const top = topPage();
   if (top) { PAGES[top].app.close(); return; }
@@ -15139,7 +15236,7 @@ document.addEventListener('keydown', e => {
 
 // ---------- старт ----------
 // кнопки — по сохранённому виду
-for (const [id, k] of [['cDims', 'dims'], ['cAreas', 'areas'], ['cNames', 'names'], ['cCut', 'cut'], ['cRoof', 'roof'], ['cFbs', 'fbs'], ['cFurn', 'furn'], ['cPlumb', 'plumb']]) setPressed($(id), state[k]);
+for (const [id, k] of [['cDims', 'dims'], ['cAreas', 'areas'], ['cNames', 'names'], ['cCut', 'cut'], ['cRoof', 'roof'], ['cFbs', 'fbs'], ['cFurn', 'furn'], ['cPlumb', 'plumb'], ['cNets', 'nets']]) setPressed($(id), state[k]);
 layout = buildLayout(state.T, FOUND.W, FOUND.H, state.variant);
 placeSun();
 applyTheme();
@@ -15417,6 +15514,48 @@ estApp.onChange = () => { planApp.refresh(); elApp.refresh(); lvApp.refresh(); s
 planApp.onOpen = ({ to, v }) => goFrom('plan', to, v);
 $('estBtn').addEventListener('click', () => openPage('est'));
 $('planBtn').addEventListener('click', () => openPage('plan'));
+const houseGuide = $('houseGuide');
+function showInitialHouseGuide() {
+  houseGuide.showModal();
+  houseGuide.scrollTop = 0;
+}
+$('guideAgain').addEventListener('click', () => {
+  setDraw(false);
+  playStop();
+  if (!panel.hidden) setMenu(false);
+  if (!sheet.hidden) setSheet(false);
+  showInitialHouseGuide();
+});
+$('guideModel').addEventListener('click', () => {
+  houseGuide.close();
+  if (state.mode !== '3d') setMode('3d');
+  if (state.stage !== 'ready') setStage('ready');
+  $('drawBtn').focus({ preventScroll: true });
+});
+$('guideSections').addEventListener('click', () => {
+  houseGuide.close();
+  setDraw(true);
+});
+$('guideView').addEventListener('click', () => {
+  houseGuide.close();
+  if (state.mode !== '3d') setMode('3d');
+  if (state.stage !== 'ready') setStage('ready');
+  setMenu(true);
+  $('cDims').focus({ preventScroll: true });
+});
+$('guideStages').addEventListener('click', () => {
+  houseGuide.close();
+  $('stPlay').click();
+  $('pieNext').focus({ preventScroll: true });
+});
+$('guideWalk').addEventListener('click', () => {
+  houseGuide.close();
+  walkStart();
+});
+houseGuide.addEventListener('cancel', () => {
+  requestAnimationFrame(() => $('drawBtn').focus({ preventScroll: true }));
+});
+showInitialHouseGuide();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureLabels(); requestRender(); });
 })();
 </script>

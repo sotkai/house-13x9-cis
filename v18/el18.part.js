@@ -23,7 +23,7 @@ function initPanel() {
     <main class="fp-main">
       <div class="fp-card el-card" id="elSheetCard"><div class="el-sheet" id="elSheet" tabindex="0" aria-label="Однолинейная схема щита, прокручивается вбок"></div><div class="fp-legend" id="elLegend"></div><p class="fp-caption" id="elCaption"></p></div>
       <div class="fp-card el-card" id="elWireCard" hidden><h2 class="el-wh">Что куда подключается в щите</h2><p class="fp-muted el-whint">Нажмите на аппарат или провод — останется только связанное с ним.</p><div class="el-wire" id="elWire" tabindex="0" aria-label="Схема подключения щита"></div><div class="fp-legend" id="elWireLegend"></div><p class="fp-caption" id="elWireCaption"></p></div>
-      <div class="fp-card el-card p3d-card" id="el3dCard" hidden><div class="p3d" id="el3d"></div><div class="p3d-bar"><p class="p3d-info" id="el3dInfo"></p><span class="p3d-btns"><button type="button" class="chip" id="el3dPan" aria-pressed="false">Двигать</button><button type="button" class="chip" id="el3dIn" aria-label="Приблизить">+</button><button type="button" class="chip" id="el3dOut" aria-label="Отдалить">−</button><button type="button" class="chip" id="el3dReset">Вернуть вид</button></span></div></div>
+      <div class="fp-card el-card p3d-card" id="el3dCard" hidden><div class="p3d" id="el3d"></div><div class="p3d-bar"><p class="p3d-info" id="el3dInfo"></p><span class="p3d-btns"><button type="button" class="chip" id="el3dPan" aria-pressed="false">Двигать</button><button type="button" class="chip" id="el3dIn" aria-label="Приблизить">+</button><button type="button" class="chip" id="el3dOut" aria-label="Отдалить">−</button><button type="button" class="chip" id="el3dReset">Вернуть вид</button></span></div><details class="fp-muted"><summary>Управление 3D</summary><p>Проведите одним пальцем, чтобы повернуть щит. Двумя пальцами можно сдвигать и приближать модель. На компьютере перетаскивайте левой кнопкой для поворота, правой для сдвига. Колесо меняет масштаб.</p></details></div>
       <div class="fp-card fp-tables" id="elTables"></div>
     </main>
     <aside class="fp-aside">
@@ -1184,7 +1184,7 @@ function initPanel() {
   }
   // ---- 3D: тот же щит, что в «Сборке», объёмом ----
   let v3 = null, v3P = null;
-  const info3 = q => { by('el3dInfo').innerHTML = q ? `<b>${esc(q.t)}</b><span>${esc(q.s || '')}</span>` : '<b>Нажмите на аппарат</b><span>Один палец — крутить (с «Двигать» — двигать щит), двумя пальцами — двигать и приближать. Мышью: правая кнопка — двигать, колесо — приблизить.</span>'; };
+  const info3 = q => { by('el3dInfo').innerHTML = q ? `<b>${esc(q.t)}</b><span>${esc(q.s || '')}</span>` : '<b>Нажмите на аппарат</b>'; };
   function show3d() {
     if (v3 && v3P === P) return;
     hide3d(); v3P = P;
