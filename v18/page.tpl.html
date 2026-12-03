@@ -2174,7 +2174,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--tape); out
           <button type="button" role="menuitem" id="wzBtn" aria-controls="wzApp">Санузлы и кухня</button>
         </div>
         <div class="mg" role="group" aria-labelledby="mgT"><span class="mg-h" id="mgT">Итог</span>
-          <button type="button" role="menuitem" data-tab="chk">Проверки</button>
+          <button type="button" role="menuitem" data-tab="chk" data-menu-hidden hidden>Проверки</button>
           <button type="button" role="menuitem" id="packBtn" aria-haspopup="dialog">Комплект на печать</button>
           <button type="button" role="menuitem" id="projSave">Сохранить проект в файл</button>
           <button type="button" role="menuitem" id="projLoad">Загрузить проект из файла</button>
@@ -15526,7 +15526,7 @@ function drawFilter() {
   let any = false;
   for (const g of drawMenu.querySelectorAll('.mg')) {
     let n = 0;
-    for (const b of g.querySelectorAll('button')) { const hay = normQ(b.textContent + ' ' + b.dataset.k); const ok = ws.every(w => hay.includes(w)); b.hidden = !ok; n += ok; }
+    for (const b of g.querySelectorAll('button:not([data-menu-hidden])')) { const hay = normQ(b.textContent + ' ' + b.dataset.k); const ok = ws.every(w => hay.includes(w)); b.hidden = !ok; n += ok; }
     g.hidden = g.classList.contains('mq-only') ? !ws.length || !n : !n;
     any = any || n > 0;
   }

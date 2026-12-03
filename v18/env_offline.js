@@ -40,6 +40,7 @@ const SC = [
     const tLoad = Date.now() - t0;
     await pg.waitForTimeout(sc.cpu ? 6000 : 1500);
     const ev = s => pg.evaluate(s);
+    if (await pg.locator("#guideModel").isVisible()) await pg.click("#guideModel");
     const r = await ev(`(()=>{const c=document.querySelector('canvas');let gl=null;try{gl=!!(c&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){}
       return {over: document.documentElement.scrollWidth - innerWidth, canvas: !!c && c.width>0, gl, title: document.title,
         heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize/1e6) : null,
@@ -60,7 +61,7 @@ const SC = [
         if (!(await ev(`document.getElementById('${root}').hidden`))) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); }
       } catch (e) { steps.push(`${root}: ОШИБКА ${String(e).slice(0, 120)}`); }
     }
-    if (sc.id !== 'nowebgl') try { await pg.click('#drawBtn', { timeout: 5000 }); await pg.waitForTimeout(200); await pg.click('#drawMenu [data-tab="chk"]', { timeout: 5000 }); await pg.waitForTimeout(sc.cpu ? 3000 : 600);
+    if (sc.id !== 'nowebgl') try { await pg.click('#drawBtn', { timeout: 5000 }); await pg.waitForTimeout(200); const checks = pg.locator('#drawMenu [data-tab="chk"]'); if (await checks.isVisible()) throw Error('Пункт «Проверки» виден в меню'); await checks.evaluate(button => button.click()); await pg.waitForTimeout(sc.cpu ? 3000 : 600);
       const n = await ev(`document.getElementById('sheetBody').innerText.length`); steps.push('Проверки:' + n);
       await pg.screenshot({ path: `${SHOTS}/${sc.id}-chk.png` }); await pg.keyboard.press('Escape');
     } catch (e) { steps.push('Проверки: ОШИБКА ' + String(e).slice(0, 120)); }
