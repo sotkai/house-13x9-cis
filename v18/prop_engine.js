@@ -1,6 +1,5 @@
-// ред. 90: property-тесты движка — случайные настройки (грунт, подушка, отметки, дренаж, генератор, бригада) против 7 инвариантов.
+// property-тесты движка — случайные настройки (грунт, подушка, отметки, дренаж, генератор, бригада) против 7 инвариантов.
 // Запуск: node prop_engine.js [engine.js] [число вариантов, по умолчанию 1500]
-// property-тесты движка «Дом 13×9»: случайные настройки, инварианты
 const E = require(process.argv[2] ? require('path').resolve(process.argv[2]) : __dirname + '/engine.js');
 const N = +process.argv[3] || 1500;
 let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -68,4 +67,4 @@ if (rb2 !== first[JSON.stringify({ g: base.gen, s: base.sec, f: base.fd })]) F('
 console.log('вариантов посчитано:', n, 'из', cases.length);
 for (const [k, v] of Object.entries(fails)) { console.log(`\n✗ ${k}: ${v.length}`); [...new Set(v)].slice(0, 6).forEach(x => console.log('   ' + x)); }
 if (!Object.keys(fails).length) console.log('все инварианты выполнены');
-process.exitCode = Object.keys(fails).length ? 1 : 0;   // падает сам
+process.exitCode = Object.keys(fails).length ? 1 : 0;

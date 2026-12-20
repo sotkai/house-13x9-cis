@@ -2885,7 +2885,6 @@ function initRoofDrawing() {
     let g = '';
     // грунт, ленты ФБС с поясом, пол по грунту, цоколь и отмостка — из модуля фундамента
     g += fndCutSvg(fd, model, { kind: s.kind, at: s.at });
-    // стены
     for (const wl of wallsCut(s)) {
       const cls = wl.vent ? 'wl part' : wl.bearing ? 'wl' : 'wl part gk';
       if (wl.op) {
@@ -2988,7 +2987,6 @@ function initRoofDrawing() {
     const z = rf.z, cov = COV(), W = model.W, H = model.H, c = rf.c, R = ROOF;
     const LEN = s.kind === 'x' ? H : W, L0 = s.kind === 'x' ? -R.eave : -R.over;
     let d = '';
-    // помещения
     const cpS = compact();
     for (const r of roomsAlong(s)) if (r.b - r.a > (cpS ? 2600 : 900)) d += txt((r.a + r.b) / 2, -1250, roomName(r.id), 'room');
     if (cpS) { /* на телефоне подписи слоёв — в ведомости */ } else if (s.kind === 'x' && s.at < c.XWm) {
@@ -3016,7 +3014,6 @@ function initRoofDrawing() {
       d += D(0, LEN, F(LEN));
       d += dimH(L0, 0, yD + 22 * k, F(-L0), k) + dimH(LEN, LEN - L0, yD + 22 * k, F(-L0), k);
       if (s.kind === 'x') {
-        // уклон
         const ua = 1800, za = rf.zr(ua, cov) + 250;
         d += txt(ua, -za, `${R.pitch}°`, 'big');
       }
@@ -3069,7 +3066,6 @@ function initRoofDrawing() {
     g += SG([x0, y0 - 40], [x1, y0 - 40], 'gutl') + SG([x0, y1 + 40], [x1, y1 + 40], 'gutl');
     for (const [x, y] of [[R.down, y0 - 40], [W - R.down, y0 - 40], [R.down, y1 + 40], [W - R.down, y1 + 40]]) g += CIR(x, y, 90, 'dp');
     g += SG([x0 + 200, y0 + 450], [x1 - 200, y0 + 450], 'snow') + SG([x0 + 200, y1 - 450], [x1 - 200, y1 - 450], 'snow');
-    // проходы
     for (const p of rf.pens) {
       if (p.id === 'chim') g += R4(p.x - p.d / 2 - 40, p.y - p.d / 2 - 40, p.x + p.d / 2 + 40, p.y + p.d / 2 + 40, 'pen chim') + CIR(p.x, p.y, p.d / 2, 'pen in');
       else g += CIR(p.x, p.y, p.d / 2 + 30, 'pen');
@@ -3552,14 +3548,12 @@ function initRoofDrawing() {
       }
       h += '</div>';
     }
-    // стыки
     const runs = ct.secs.flatMap(s => s.runs.map(r => [s, r])).filter(([, r]) => r.parts.length > 1);
     if (runs.length) {
       const how = r => r.lap ? `в полдерева с нахлёстом ${F(r.lap)} мм, через нахлёст — шпилька М12` : r.id === 'purE' ? 'над стойкой; накладки из обрезков 50×200 с двух сторон на болтах М12' : 'на балке; скобы или пластины с двух сторон';
       h += '<h2>Стыки</h2><ul class="ct-joints">' + runs.map(([, r]) => `<li data-el="${esc(r.id)}"><b>${esc(r.name)}, ${F(r.len)} мм</b> — ${esc(r.parts.map(v => F(v)).join(' + '))}. ` +
         `${esc(`${r.joints.length > 1 ? 'Стыки' : 'Стык'} в ${r.joints.map(x => F(Math.round(x - r.x0))).join(' и ')} мм ${r.from}, ${how(r)}.`)}</li>`).join('') + '</ul>';
     }
-    // детали
     const det = ct.secs.flatMap(s => s.items.map(it => [`${esc(it.name)}<span class="sub">${s.b}×${s.h}</span>`, N(it.len), N(it.n), esc(it.parts ? `из ${it.parts.length} кусков: ${it.parts.map(v => F(v)).join(' + ')}` : it.note || '')]));
     h += '<h2>Детали</h2>' + table(['Деталь', { t: 'Длина, мм', n: 1 }, { t: 'Шт', n: 1 }, 'Примечание'], det);
     h += '<p class="fp-muted">Длины — по модели; перед распилом проверьте по месту первую деталь каждого вида, особенно стропила: запил у конька и карниза размечают по шаблону.</p>';
@@ -3804,7 +3798,6 @@ function psiFieldSvg(Rp, tIn, tOut) {
   for (const [a, b, z0, z1] of Rp.rects) o += `<rect x="${X(a)}" y="${Y(z1)}" width="${((b - a) * k).toFixed(1)}" height="${((z1 - z0) * k).toFixed(1)}" style="fill:none;stroke:rgba(0,0,0,0.45);stroke-width:0.6"/>`;
   const tx = (x, z, t, a = 'middle') => `<text x="${X(x)}" y="${Y(z)}" text-anchor="${a}" font-size="10" font-weight="600" style="fill:#1b1b1b;paint-order:stroke;stroke:rgba(255,255,255,0.7);stroke-width:2.5">${t}</text>`;
   o += tx(-900, 700, 'снаружи') + tx(1300, 500, 'внутри') + tx(200, 600, 'стена') + tx(1300, -150, 'ЭППС пола') + tx(200, -600, 'ФБС') + tx(-900, -900, 'грунт');
-  // шкала
   const y0 = Hs + 14, n = 20;
   for (let i = 0; i < n; i++) o += `<rect x="${(60 + i * 16).toFixed(1)}" y="${y0.toFixed(1)}" width="16.5" height="9" style="fill:${col(i / (n - 1))}"/>`;
   const lab = (x, t, a) => `<text x="${x}" y="${(y0 + 21).toFixed(1)}" text-anchor="${a}" font-size="9.5" style="fill:var(--muted)">${t}</text>`;
@@ -3929,7 +3922,6 @@ function initFoundDrawing() {
     const bw = FND.beltCore;
     g += `<path d="M${bw} ${bw} H${W - bw} V${H - bw} H${bw} Z" class="ln beltl"/>`;
     for (const w of model.walls) if (w.outer || w.bearing) g += R4(w.x0, w.y0, w.x1, w.y1, 'wl ghost');
-    // диагонали
     g += SG([0, 0], [W, H], 'ln diag') + SG([W, 0], [0, H], 'ln diag');
     // гильзы через ленты
     for (const s of model.utils.sleeves) {
@@ -4065,21 +4057,18 @@ function initFoundDrawing() {
     for (const s of pr.steps) g += R4(pr.x0, s.y0, pr.x1, s.y1, 'porchp step');
     // инженерные сети на юг — чтобы видеть пересечения с ливнёвкой
     for (const s of model.utils.sleeves.filter(q => q.exit)) g += SG([s.x, H], [s.x, H + 3600], `ln util ${NETC[s.net] || ''}`);
-    // дренаж
     if (fd.drain) {
       const dr = fd.drain;
       g += PL(dr.ring, 'drl') + PL(dr.link, 'drl');
       for (const [x, y] of dr.wells) g += CIR(x, y, 160, 'well dr');
       g += CIR(dr.coll.x, dr.coll.y, 400, 'well dr');
     }
-    // ливнёвка
     for (const l of st.lines) g += PL(l.pts, 'stl');
     for (const b of st.branches) g += PL(b, 'stl');
     g += PL(st.outlet, 'stl');
     for (const q of st.inlets) g += R4(q.x - 150, q.y - 150, q.x + 150, q.y + 150, 'inlet');
     for (const q of st.downs) g += CIR(q.x, q.side === 'N' ? -80 : H + 80, 50, 'dpp');
     g += CIR(st.well.x, st.well.y, 200, 'well');
-    // заземление
     const e = fd.earth;
     g += PL([...e.rods.slice().reverse(), e.entry], 'earthl');
     for (const [x, y] of e.rods) g += CIR(x, y, 90, 'rod');
@@ -4103,18 +4092,14 @@ function initFoundDrawing() {
       d += txt(W * 0.72, -B.w - 14 * k, `отмостка ${F(B.w)}: у стены ${EL(z.blindWall)}, у края ${EL(z.blindEdge)}`, 'sub');
     }
     if (!cp) d += txt((pr.x1 + W) / 2 + 500, H + B.w * 0.8, 'швы через 2 м', 'sub');
-    // крыльцо
     d += txt((pr.x0 + pr.x1) / 2, (pr.y0 + pr.y1) / 2 + 300, cp ? 'крыльцо' : `крыльцо ${EL(pr.top)}`, 'sub');
     if (!cp) d += txt((pr.x0 + pr.x1) / 2, pr.yEnd + 12 * k, `${pr.nSteps} ступени по ${F(pr.rise)} мм`, 'sub');
-    // сети
     for (const s of model.utils.sleeves.filter(q => q.exit)) d += txt(s.x, H + 3600 + 12 * k, s.id, `sub net ${NETC[s.net] || ''}`, 'middle');
-    // дренаж
     if (fd.drain) {
       const dr = fd.drain;
       d += txt(-FND.drain.off - 10 * k, H / 2 - 14 * k, cp ? 'дренаж' : `дренаж, низ ${EL(dr.inv0)} → ${EL(dr.invC)}`, 'sub dr', 'end');
       d += txt(dr.coll.x + 420, dr.coll.y + 4 * k, cp ? 'насос' : 'колодец с насосом', 'sub dr', 'start');
     }
-    // заземление
     const e = fd.earth;
     d += txt(e.rods[0][0] - 140, (e.rods[0][1] + e.rods[e.rods.length - 1][1]) / 2, cp ? 'заземление' : `заземление: ${e.n} электрода по 3 м`, 'sub earth', 'end');
     if (dimsOn()) {
@@ -4396,13 +4381,11 @@ function initFoundDrawing() {
       [EL(z.beltTop), 'верх пояса, отсечная гидроизоляция, первый ряд кладки'], [EL(z.xpsBot), fd.o.base === 'prep' ? 'верх подбетонки' : 'верх песка'],
       ...(fd.o.base === 'prep' ? [[EL(z.prepBot), 'верх песка']] : []), [EL(z.fbsTop), 'верх ФБС, низ пояса'], [EL(z.blindWall), 'отмостка у стены'],
       [EL(z.ground), 'земля'], [EL(z.inner), 'грунт внутри после снятия растительного слоя'], [EL(z.sole), 'низ ФБС'], ...(fd.pad.b ? [[EL(z.base), 'низ подушки']] : [])]);
-    // основание
     h += '<h2>Основание: давление под подошвой</h2>';
     h += `<p>Нагрузки — от стен, фронтонов, кровли с полным снегом и перекрытия, нормативные. R — расчётное сопротивление грунта «${esc(so.short)}» по СП 22.13330 (прил. Б: R0 = ${F(so.R0)} кПа с поправкой на ширину ${fd.pad.b ? 'подушки' : 'блока'} и глубину ${F(fd.d, 2)} м).</p>`;
     h += table(['Лента', { t: 'От дома, кН/м', n: 1 }, { t: 'Фундамент, кН/м', n: 1 }, { t: 'Подошва, мм', n: 1 }, { t: 'p / R, кПа', n: 1 }, { t: 'Загрузка', n: 1 }, ''],
       fd.strips.map(s => [`${esc(s.name)}<span class="sub">${s.parts.map(p => `${esc(p.name)} ${F(p.v, 1)}`).join(' · ')}</span>`, N(s.N, 1), N(s.G, 1), N(s.b * 1000), { v: `${F(s.p)} / ${F(s.R)}` }, { v: `${F(s.use * 100)} %` }, okMark(s.ok)]));
     h += `<p>${fd.worst.ok ? `Основание держит с запасом: самая нагруженная — ${esc(fd.worst.name.toLowerCase())} лента, ${F(fd.worst.use * 100)} % от R.` : `<b class="bad">Давление больше R</b> под ${esc(fd.worst.name.toLowerCase())} лентой. Нужен геолог или уширение подошвы.`} Больше половины давления — вес самих блоков, дом из пеноблока даёт около ${F(fd.worst.N / (fd.worst.N + fd.worst.G) * 100)} %. Осадку без геологии не посчитать: нужны слои грунта, их сжимаемость и уровень воды (СП 22.13330). Сколько добавит дом и одинаково ли под всеми лентами — покажет только расчёт по данным участка.</p>`;
-    // пучение
     h += '<h2>Морозное пучение</h2>';
     h += `<p>Нормативная глубина промерзания — ${F(fd.dfn, 2)} м (СП 22.13330: ${F(so.d0, 2)} × √${F(FND.Mt, 1)} для грунта «${esc(so.short)}»; ${F(FND.Mt, 1)} — сумма отрицательных среднемесячных температур Калининграда по СП 131.13330.2025, табл. 7.1: ${CLIMATE.month.map((t, i) => [t, i]).filter(([t]) => t < 0).map(([t, i]) => `${['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'][i]} ${F(t, 1).replace('-', '−')}`).join(', ')}; см. примечание о климате в «Отоплении»). У отапливаемого дома с полом по грунту — ${F(fd.df, 2)} м. Подошва на ${F(fd.d, 2)} м — ниже ${fd.d > fd.dfn ? 'не только расчётной, но и нормативной глубины, то есть и зимой до отопления' : 'расчётной глубины'}: снизу на подошву пучение не действует.</p>`;
     if (fd.hv.tau) {
@@ -4444,7 +4427,6 @@ function initFoundDrawing() {
       h += '<p class="fp-muted">Коэффициент ψ рассчитан по исходным данным модели. Для рабочего проекта конструктор подтверждает его расчётом температурного поля (СП 50.13330.2024, прил. Г; СП 230.1325800). До этого проверка пола остаётся «при допущениях».</p>';
     }
     h += `<p>Тёплый пол дополнительно отдаёт вниз около 5 % своего тепла: над трубой сопротивление ~0,15, под ней — больше 3 м²·°C/Вт. По EN 1264-4 под полом по грунту нужен утеплитель с R не меньше 1,25 — у ЭППС ${FND.xps} мм ${F(FND.xps / 1000 / FND.lamXps, 2)}.</p>`;
-    // подсыпка
     h += '<h2>Песок под пол</h2>' + table(['Ячейка', { t: 'м²', n: 1 }, { t: 'Слой, мм', n: 1 }, { t: 'Песок, м³', n: 1 }],
       [...fd.cells.map(q => [`${q.id} — ${esc(q.name)}`, N(q.area, 1), N(fd.fillT), N(q.vol * FND.fillK, 1)]), ['<b>Всего</b>', N(fd.cellA, 1), { v: '' }, { v: `<b>${F(fd.fillV * FND.fillK, 1)}</b>` }]]);
     h += `<p>С запасом ${F((FND.fillK - 1) * 100)} % на уплотнение. Каждые 100 мм, на которые грунт внутри окажется выше, — минус ${F(fd.cellA * 0.1 * FND.fillK, 1)} м³ песка.</p>`;
@@ -4852,7 +4834,6 @@ function initMasonry() {
     g += RU(P.s0 - 300, P.s1 + 300, xpsB, scrB, 'gk-xps') + RU(P.s0 - 300, P.s1 + 300, scrB, z0, 'gk-scr');
     for (const z of P.zones) g += RU(Math.max(P.s0, z.a), Math.min(P.s1, z.b), scrB, z0, 'gk-keep');
     for (const c of P.cross) if (!c.along) { const r = c.kind === 'w' ? 13 : 8; g += `<circle cx="${Math.round(U(c.u))}" cy="${-(scrB + r)}" r="${r}" class="gk-pipe ${c.kind}"/>`; }
-    // перекрытие
     g += RU(P.s0 - 300, P.s1 + 300, zT, zT + jh, 'gk-ceil');
     if (tp.kind === 'joist') for (const x of tp.joists) g += RU(x - jb / 2, x + jb / 2, zT, zT + jh, 'gk-wood');
     else if (tp.kind === 'block') for (const x of gBlocks(P)) g += RU(x - jb / 2, x + jb / 2, zT, zT + jh, 'gk-wood');
@@ -6366,7 +6347,6 @@ function initPanel() {
     const X = i => x0 + i * CW + CW / 2;
     const res = cols.filter(l => l.bus === 'res'), mains = cols.filter(l => l.bus === 'main');
     let g = '';
-    // шины
     const iR = cols.findIndex(l => l.bus === 'res'), iRl = cols.length - 1 - [...cols].reverse().findIndex(l => l.bus === 'res');
     if (mains.length || withIn) {
       const a = withIn ? 60 : 0, b = W - 12;
@@ -7272,7 +7252,6 @@ function initPanel() {
       '<li><b>Чердак и потолок — в стальных трубах.</b> Перекрытие и свод деревянные (горючие материалы): по чердаку и над потолком свода кабель — только в стальной электротехнической трубе с муфтами (ПУЭ, гл. 2.1; СП 256.1325800 — скрытая прокладка в горючих конструкциях: металлические трубы или глухие металлические короба). Металлорукав и гофра это требование не закрывают.</li>' +
       '<li><b>Коробки — металлические, глухие</b>, на чердаке — на балках у люка, чтобы до них можно было добраться; к светильнику натяжного потолка — труба в металлическую коробку на закладной, светильник — светодиодный, с допуском установки на горючее основание: полотно ПВХ от тепла мягчеет.</li>' +
       '<li><b>Стены из пеноблока — в штробе под штукатуркой</b>, без трубы: основание негорючее. Через пояс — в гильзе, заложенной до бетонирования.</li></ul>';
-    // проверки
     const okI = !C.I.length, okU = !C.U.length;
     h += '<h2>Проверки</h2><ul class="el-chk">' +
       `<li class="${okI ? 'ok' : 'bad'}"><b>${okI ? '✓' : '✗'} Сечение по току.</b> ${okI ? 'Iр ≤ ток автомата ≤ Iдоп кабеля на всех линиях: B10 и C10 — на 1,5 мм², C16 и C20 — на 2,5 мм²; уличные розетки — 4 мм², по падению напряжения.' : `Не проходят линии ${C.I.join(', ')}.`}</li>` +
@@ -7281,7 +7260,6 @@ function initPanel() {
       (!C.gen ? '<li class="ok"><b>✓ Без генератора.</b> Резервной шины нет — все линии на основной; при отключении сети работает только ИБП слаботочного щита.</li>' : `<li class="${C.gen.ok ? 'ok' : 'bad'}"><b>${C.gen.ok ? '✓' : '✗'} Генератор.</b> При отключении — около ${F(C.gen.load, 1)} кВт из ${F(C.gen.kw)}, с конвекторами на полную. Чайник и обогреватели в розетки резерва не включать — генератор выбьет свой автомат.</li>`) +
       `<li class="${C.ph.ok ? 'ok' : 'bad'}"><b>${C.ph.ok ? '✓' : '✗'} Нагрузка по фазам и на ввод.</b> В тяжёлые часы без котла, конвекторы и сушители — на полную: до ${F(C.ph.max, 1)} кВт на ${C.ph.phase} при пределе ${F(C.ph.lim, 2)}, всего до ${F(C.ph.base, 2)} из ${F(C.ph.input)} кВт. Котёл — вкл/выкл: у KA1 один контакт, и если котёл целиком не влезает в оба предела, реле его выключает: ${C.ph.ek.map(q => `${({ eve: 'вечером', night: 'ночью', wash: 'при стирке' })[q.id] || q.id} — ${q.on ? 'на полную' : 'стоит'}`).join(', ')}. ${C.ph.ek.some(q => !q.on && q.steps) ? `Ступенями (${C.ph.ek.filter(q => !q.on && q.steps).map(q => `${({ eve: 'вечером', night: 'ночью', wash: 'при стирке' })[q.id] || q.id} — ${F(q.kw)} кВт`).join(', ')}) — только если котёл и реле умеют снимать ТЭНы по одному: сверить по паспорту.` : ''}</li>` +
       `<li class="ok"><b>✓ Щит.</b> ${F(P.used)} ${(n => (n % 10 === 1 && n % 100 !== 11 ? 'модуль' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'модуля' : 'модулей'))(P.used)} из ${F(P.box.m)}, запас ${F(Math.round((P.box.m - P.used) / P.box.m * 100))} %.</li></ul>`;
-    // фазы
     const SC = model.sys.elec.scen.filter(s => s.ph), SN = { eve: 'Ужин в мороз', night: 'Ночь в мороз', wash: 'Стирка в мороз' }, lim = P.phases[0].lim;
     h += '<h2>Фазы</h2>' + table(['Фаза', { t: 'Установлено', n: 1 }, ...SC.map(s => ({ t: SN[s.id] || s.name, n: 1 }))],
       [...P.phases.map(q => [q.k, { v: F(q.kw, 1) }, ...SC.map(s => ({ v: s.ph[q.k] > lim ? `<b class="bad">${F(s.ph[q.k], 1)}</b>` : F(s.ph[q.k], 1) }))]),
@@ -8207,7 +8185,6 @@ function initOdPanel() {
     // подоконник: заходит под раму на 20 мм, свес 50 мм за штукатурку
     const sl0 = off + 70 - 20, sl1 = Tw + pl + 50;
     s += R_(X(off + 74), Y(30), (Tw - off - 74) * k, 30 * k, 'foam') + R_(X(sl0), Y(50), (sl1 - sl0) * k, 20 * k, 'sill');
-    // выноски
     const lab = (x1, y1, x2, y2, t1, t2, a = 'start') => L_([[x1, y1], [x2, y2]], 'ld') + `<circle cx="${r1(x1)}" cy="${r1(y1)}" r="2" class="ldot"/>` + T_(x2 + (a === 'start' ? 4 : -4), y2 - 2, t1, 'nt', a) + (t2 ? T_(x2 + (a === 'start' ? 4 : -4), y2 + 10, t2, 'ns', a) : '');
     s += lab(X(off + 35), Y(120), X(off + 35) + 30, Y(232), 'рама 70 мм', `в ${F(off)} мм от наружной грани — треть стены`);
     s += lab(X(off + 18), Y(35), X(Tw + pl + 50) + 24, Y(110), 'подставочный профиль 30', 'под него — подоконник и отлив');
@@ -8389,13 +8366,11 @@ function initWzPanel() {
         if (f.t === 'towel') { s += R_(fx, fy, fw, fh, 'fx tw'); for (let i = 1; i < 6; i++) s += L_([[fx, fy + fh * i / 6], [fx + fw, fy + fh * i / 6]], 'twb'); continue; }
         s += R_(fx, fy, fw, fh, f.t === 'upper' || f.t === 'hood' || f.t === 'fridge' ? 'fx up' : 'fx') + (fw > 24 ? T_(fx + fw / 2, fy + Math.min(fh / 2 + 3, 14), f.label, 'fl', 'middle') : '');
       }
-      // проёмы
       for (const o of w.ops) {
         const ox = X(o.u0), ow = (o.u1 - o.u0) * k, oy = Y(o.v1), oh = (o.v1 - o.v0) * k;
         s += R_(ox, oy, ow, oh, o.kind === 'win' ? 'opw' : 'opd') + T_(ox + ow / 2, oy + 12, o.mark, 'om', 'middle');
         if (o.kind === 'win') s += T_(ox + ow / 2, oy + oh + 10, `низ ${F(o.v0)}`, 'ph', 'middle');
       }
-      // выводы
       const marks = [];
       for (const p of w.pts) {
         const px = X(p.u), py = Y(p.v);
@@ -8427,7 +8402,6 @@ function initWzPanel() {
       s += L_([[X(0), base + 16], [X(w.len), base + 16]], 'dl');
       for (const u of chain) s += L_([[X(u), base + 11], [X(u), base + 21]], 'dl') + `<text transform="translate(${r1(X(u) + 3)},${r1(base + 26)}) rotate(90)" class="dv">${F(u)}</text>`;
       s += L_([[X(0), base + 11], [X(0), base + 21]], 'dl') + L_([[X(w.len), base + 11], [X(w.len), base + 21]], 'dl');
-      // линия плитки
       if (!R.kitchen) s += L_([[X(0), Y(WZP.tileH)], [X(w.len), Y(WZP.tileH)]], 'tl') + T_(X(w.len) - 2, Y(WZP.tileH) - 3, `плитка до ${F(WZP.tileH)}`, 'ph', 'end');
       x0 += w.len * k + gap;
     }
@@ -8729,7 +8703,6 @@ function initStPanel() {
 
     // воздух с улицы
     s += R_(X(P.air.x - P.air.d / 2), Y(-150), P.air.d * k, (P.air.pts[1][1] + 150) * k, 'air');
-    // размеры
     s += dimH(X(Tw), X(f.x0), Y(f.y1) + 40, F(f.x0 - kx)) + dimH(X(f.x0), X(f.x1), Y(f.y1) + 40, F(f.x1 - f.x0));
     s += dimV(X(f.x1) + 26, Y(ky), Y(f.y0), F(f.y0 - ky)) + dimV(X(f.x1) + 26, Y(f.y0), Y(f.y1), F(f.y1 - f.y0));
     s += dimH(X(0), X(P.x), Y(y1) - 16, `ось трубы ${F(P.x)}`, true) + dimV(X(0) + 10, Y(0), Y(P.y), `${F(P.y)}`);
@@ -9075,7 +9048,6 @@ function initEstimate(deps = {}) {
     rows.push(['<b>Всего</b>', { v: `<b>${R(plan)}</b>` }, { v: `<b>${R(spent)}</b>` }, { v: left < 0 ? `<b class="es-over">перерасход ${R(-left)}</b>` : `<b>${R(left)}</b>` }, '']);
     h += '<h2>По этапам</h2>' + table(['Этап', { t: 'План, ₽', n: 1 }, { t: 'Факт, ₽', n: 1 }, { t: 'Остаток, ₽', n: 1 }, 'Израсходовано'], rows, 'es-ftab');
     h += '<p class="fp-muted">План этапа — материалы и работы бригады по смете с вашими ценами; запас на непредвиденное — отдельной строкой. Остаток — сколько ещё можно потратить на этап, не выходя из сметы; перерасход — красным.</p>';
-    // форма
     const stOpts = EST_STAGES.map(st => `<option value="${st.id}"${st.id === fForm.st ? ' selected' : ''}>${esc(st.name)}</option>`).join('');
     h += '<h2>Внести расход</h2><div class="es-fform">' +
       `<label class="fp-sel"><span>Дата</span><input type="date" id="efD" value="${fForm.d || today()}"></label>` +
@@ -9085,7 +9057,6 @@ function initEstimate(deps = {}) {
       '<label class="fp-sel"><span>Где</span><input type="text" id="efShop" maxlength="80" placeholder="магазин, бригада"></label>' +
       '<label class="fp-sel"><span>Сумма, ₽</span><input type="number" id="efS" min="0" step="any" inputmode="decimal" placeholder="0"></label>' +
       '<button type="button" class="chip tape" id="efAdd">Добавить</button></div><p class="fp-muted" id="efMsg"></p>';
-    // список
     if (facts.length) {
       h += `<h2>Расходы · ${facts.length}</h2>` + table(['Дата', 'Этап', 'За что', { t: '₽', n: 1 }, ''], facts.map(f => [esc(dmy(f.d)), esc((EST_STAGES.find(q => q.id === f.st) || {}).name || ''),
         `${esc(f.t || (f.kind === 'work' ? 'работа' : 'материалы'))}${f.shop ? `<span class="sub">${esc(f.shop)}</span>` : ''}${f.kind === 'work' ? ' <span class="pill w">работа</span>' : ''}${store === 'db' && f.loc ? ' <span class="pill loc">в этом браузере</span>' : ''}`,
@@ -9850,7 +9821,7 @@ function fail(msg) {
   const rd = k => { try { return JSON.parse(localStorage.getItem('dom13x9:' + k)); } catch (e) { return null; } };
   const wr = (k, v) => { try { localStorage.setItem('dom13x9:' + k, JSON.stringify(v)); } catch (e) { /* без памяти */ } };
   const T = WALL_T;
-  // ред. 90: те же настройки, что и в 3D, — уже прочитанные из памяти и с переносами drain70 / pad72 (раньше здесь дренаж был включён)
+  // те же настройки, что и в 3D, — уже прочитанные из памяти и с переносами drain70 / pad72 (раньше здесь дренаж был включён)
   const sec = Object.assign({}, state.sec, { rows: FND.rows }), fo = Object.assign({}, state.fd, { base: 'prep' });
   const sheets = [['Фундамент и пол', foundApp], ['Кладка', msApp], ['Окна и двери', odApp], ['Кровля', roofApp], ['Печь и дымоход', stApp], ['Тёплый пол', floor],
     ['Электрощит', elApp], ['Слаботочный щит', lvApp], ['Санузлы и кухня', wzApp], ['Смета', estApp], ['План работ', planApp]];
@@ -9925,9 +9896,9 @@ const store = {
     state.fd.base = 'prep';
     state.fd.drain = !!fo.drain;
   }
-  // ред. 70: шурф показал — вода уходит за полдня, грунтовые низко: дренаж выключен по умолчанию (один раз и для старой памяти)
+  // шурф показал — вода уходит за полдня, грунтовые низко: дренаж выключен по умолчанию (один раз и для старой памяти)
   if (store.get('drain70') !== 1) { state.fd.drain = false; store.set('drain70', 1); if (fo && typeof fo === 'object') store.set('fd', Object.assign({}, fo, { drain: false })); }
-  // ред. 72: подушка под ФБС на участке — песчаная, 900 мм (один раз и для старой памяти)
+  // подушка под ФБС на участке — песчаная, 900 мм (один раз и для старой памяти)
   if (store.get('pad72') !== 1) { state.fd.pad = 'sand9'; store.set('pad72', 1); const f2 = store.get('fd'); if (f2 && typeof f2 === 'object') store.set('fd', Object.assign({}, f2, { pad: 'sand9' })); }
   // электрощит: с резервом от генератора или без него
   ELV.gen = store.get('elv') !== 'off';
@@ -10327,10 +10298,10 @@ const fm = {
   linen: fstd({ roughness: 1 }), duvet: fstd({ roughness: 1 }), fabric: fstd({ roughness: 1 }), cushion: fstd({ roughness: 1 }),
   dark: fstd({ roughness: 0.35 }), metal: fstd({ roughness: 0.35, metalness: 0.12 }), ceramic: fstd({ roughness: 0.25 }),
   inner: fstd({ roughness: 0.3 }), appl: fstd({ roughness: 0.4 }),
-  // ред. 84: обвязка котельной — трубы по цвету сети, баки, разметка каналов вентблока
+  // обвязка котельной — трубы по цвету сети, баки, разметка каналов вентблока
   pipeS: fstd({ roughness: 0.4 }), pipeR: fstd({ roughness: 0.4 }), pipeW: fstd({ roughness: 0.4 }), pipeK: fstd({ roughness: 0.6 }),
   tankR: fstd({ roughness: 0.35 }), markR: fstd({ roughness: 0.9 }),
-  // ред. 89: холодная и горячая вода, латунь арматуры, шланги; «по желанию» — полупрозрачное
+  // холодная и горячая вода, латунь арматуры, шланги; «по желанию» — полупрозрачное
   pipeC: fstd({ roughness: 0.4 }), pipeH: fstd({ roughness: 0.4 }), brass: fstd({ roughness: 0.3, metalness: 0.35 }), hose: fstd({ roughness: 0.5, metalness: 0.2 }),
   ghostP: new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.34, roughness: 0.6, depthWrite: false }),
   glass: new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.3, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide }),
@@ -10633,7 +10604,7 @@ function buildNets(L, Hw) {
     const sl = solid(g, new THREE.CylinderGeometry(r, r, 0.14, 24), NM[ln.net], x0, zIn * MM, H + 0.04);
     sl.rotation.x = Math.PI / 2;
   }
-  // ред. 84: сброс предохранительных клапанов котла и водонагревателя — ПП 32 в стяжке к трапу
+  // сброс предохранительных клапанов котла и водонагревателя — ПП 32 в стяжке к трапу
   if (show('k') && u.relief) for (const run of u.relief.runs) polyLine(flat.k, run.map(([x, y]) => [x * MM, y * MM]), yl, 0.03);
   // выводы из пола под приборы
   for (const st of u.stubs || []) {
@@ -10860,7 +10831,7 @@ function prims(acc, edges, m4, Hw) {
       g.translate(cx, cy, (z0 + z1) / 2);
       put(g, mat, ne);
     },
-    // ред. 89: труба между двумя точками (любое направление), шар на повороте, стрелка-конус по ходу воды
+    // труба между двумя точками (любое направление), шар на повороте, стрелка-конус по ходу воды
     tube(a, b, r, mat, seg = 10, ne = true) {
       const va = new THREE.Vector3(a[0], a[1], a[2]), d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), len = d.length();
       if (len < 1e-5 || Math.max(a[1], b[1]) - r > Hw) return;
@@ -11204,7 +11175,7 @@ const FB = {
     P.box(-w / 2 + 0.03, w / 2 - 0.03, 1.48, 1.97, d / 2, d / 2 + 0.004, 'glass', true);
     P.box(-0.06, 0.06, 2.0, 3.2, -d / 2, -d / 2 + 0.05, 'appl');
   },
-  // ред. 89: шкаф открыт — задняя стенка, бока, верх и низ; дверца снята, чтобы были видны гребёнки (их рисует bpDraw)
+  // шкаф открыт — задняя стенка, бока, верх и низ; дверца снята, чтобы были видны гребёнки (их рисует bpDraw)
   ufhbox(P, w, d) {
     const t = 0.012;
     P.box(-w / 2, w / 2, 0.25, 1.05, -d / 2, -d / 2 + 0.004, 'cab', true);
@@ -11474,7 +11445,6 @@ function rebuildGeometry() {
   fbsGroup.visible = state.fbs && !site;
   house.add(fbsGroup);
 
-  // стены
   wkEdges = state.walk ? [] : null;
   for (const w of L.walls) buildWall(house, w, nets ? 0.03 : Hw, nets);
   if ((state.roof || state.walk) && state.mode === '3d') house.add(buildRoof(L));
@@ -13663,7 +13633,7 @@ function walkLook(dx, dy) {
 }
 // нажатие на пол — идти туда (по прямой; упёрлись в стену — остановка)
 const walkRay = new THREE.Raycaster();
-// ред. 84: оборудование котельной на прогулке — нажатие показывает карточку: что это, размеры, как крепить
+// оборудование котельной на прогулке — нажатие показывает карточку: что это, размеры, как крепить
 const EQ_Z = { ek: [1.0, 2.5, 0, 340], heater: [0, 1.34, 0, 0], dhwkit: [0.5, 1.6, 0, 0], vbmark: [0.1, 2.7, 0, 0] };
 function equipInfo(L, it) {
   const B = boilerRoom(L), h = L.sys.heat, vb = L.sys.vent.block, mm = v => `${fmtN(Math.round((v - vb.x0) / 5) * 5)}${NB}мм`, f1 = v => fmtN(v, 1);
@@ -14279,7 +14249,6 @@ function sheetWater(L) {
   o += '<ul><li>Через поперечную ленту — гильза В2 Ø110 в поясе: две трубы в гофре 32, закладывается до заливки пояса.</li>' +
     '<li>Опрессовка всей разводки — до стяжки: в 1,5 раза выше рабочего давления (обычно 6–9 бар), 30 минут без падения; стяжку льют, пока трубы под давлением.</li>' +
     `<li>Коллектор санузлов — на стене за тумбой, ниже сифона; слив раковины — из пола в ${WATER.sinkK}${NB}мм от стены, перед ним. Под коллектором — датчик протечки, кран на вводе перекрывает весь дом.</li></ul>`;
-  // горячая вода
   o += '<h3>Горячая вода: хватит ли бака</h3>';
   o += tbl(['Исходные и расчёт', { t: 'Значение', n: 1 }], [
     tr([`Расход у крана: ${d.people}${NB}чел. × ${d.lpd}${NB}л смешанной воды ${d.tUse}${NB}°C`, { v: `${fmtN(d.need)}${NB}л/сут` }]),
@@ -14303,7 +14272,6 @@ function sheetWater(L) {
     '<li>Бак — напольный, группа безопасности — на западной стене рядом с ним. Сброс клапана — с разрывом струи в воронку у пола и трубой 32 в стяжке — в боковой вход трапа котельной. Трубка от клапана — вниз, без подъёмов. Сброс группы безопасности котла — в свою воронку правее котла, в ту же трубу.</li>' +
     `<li>Редуктор на вводе держит в доме 3–4${NB}бар: при нагреве клапан бака подкапывает — это нормально; течёт всё время — менять клапан или ставить расширительный бак ГВС.</li>` +
     `<li>Бак держит ${d.tStore}${NB}°C: у кранов горячо. Термосмеситель на выходе бака (50–55${NB}°C в разводку) — по желанию, от ожогов.</li></ul>`;
-  // канализация
   o += '<h3>Канализация: где прочищать</h3>';
   o += tbl(['Точка', 'Где', 'Как открыть', 'Что прочищается', { t: 'Участок, м', n: 1 }],
     wp.clean.map(c => tr([`<b>${c.id}</b> ${c.kind}${c.kind === 'трап' ? '' : ` Ø${c.d}`}`, `${roomName(c.room)}: ${c.at}`, c.how, c.to, N(c.run / 1000, 1)])));
@@ -14423,7 +14391,6 @@ function bpHeatSvg(B) {
   let o = tx(4, 16, '2. Котёл и тёплый пол', 'start', 12, k.INK, 700);
   o += box(10, 70, 110, 200, Hh, ['Электрокотёл', `${B.ekKW}${NB}кВт, 380${NB}В`, `3 ступени по ${fmtN(B.ekKW / 3, 0)}${NB}кВт`, 'термостат и защита', 'от перегрева — свои']);
   o += tx(65, 252, 'питание — через', 'middle', 9) + tx(65, 264, 'реле приоритета KA1', 'middle', 9);
-  // подача
   o += pipe(`M${xB},${yS} H392 V${ySb} H408`, Hh, 2.8);
   o += ln(`M150,${yS} V68 M136,68 H166`, 1.4) + gauge(136, 68) + vent(150, 68) + safety(166, 68);
   o += ln(`M166,45 H184 V58`, 1.2, K, '3 2') + funnel(184, 58) + tx(196, 70, 'в трап', 'start', 9, K, 600);
@@ -14446,7 +14413,7 @@ function bpHeatSvg(B) {
   o += num(x1, ySb - 46, 5) + num(402, (ySb + yRb) / 2, 6);
   // обратка: кран, фильтр, бак, насос, кран, подпитка
   o += pipe(`M${x0},${yRb} H392 V${yR} H140 V214 H${xB}`, Rr, 2.8);
-  // ред. 84: подпитка — между баком и насосом, «перед насосом, рядом с баком», как в таблице
+  // подпитка — между баком и насосом, «перед насосом, рядом с баком», как в таблице
   o += valve(372, yR) + filt(336, yR) + valve(336, yR + 22, true);
   o += vessel(296, yR, Rr) + valve(296, yR + 15, true);
   o += pipe(`M256,${yR} V${yR + 58}`, 'var(--nw)', 2) + valve(256, yR + 44, true) + check(256, yR + 22, -1, true);
@@ -14500,7 +14467,7 @@ function vbSvg(L, B) {
   o += `<rect x="${X(ek.x0)}" y="${Y(1750)}" width="${(ek.x1 - ek.x0) * s}" height="${750 * s}" rx="4" ${k.st('var(--panel)', E, 'stroke-width:1.6')}/>` + tx(X((ek.x0 + ek.x1) / 2), Y(1420), 'котёл', 'middle', 9.5, k.INK, 700);
   const tc = (ek.x0 + ek.x1) / 2;
   o += `<rect x="${X(tc - 135)}" y="${Y(2460)}" width="${270 * s}" height="${380 * s}" rx="10" ${k.st('var(--panel)', Rr, 'stroke-width:1.6')}/>` + tx(X(tc), Y(2250), `бак ${B.tankH}${NB}л`, 'middle', 9, k.INK, 700);
-  // ред. 89: трубы на блоке — из той же модели обвязки, что и 3D: подача, обратка, отвод к баку, подпитка
+  // трубы на блоке — из той же модели обвязки, что и 3D: подача, обратка, отвод к баку, подпитка
   { const M = boilerPipes(L), COL = { s1: Hh, r1: Rr, r2: Rr, c4: C };
     if (M) for (const p of M.pipes) { if (!COL[p.id]) continue;
       for (let i = 1; i < p.pts.length; i++) { const a = p.pts[i - 1], b = p.pts[i]; if (Math.max(a[1], b[1]) > vb.y1 + 200 || Math.max(a[0], b[0]) > vb.x1 + 1 || Math.min(a[1], b[1]) < vb.y1) continue;

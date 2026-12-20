@@ -2,9 +2,15 @@
 
 # House 13×9
 
-A single-storey house model for Russia’s Kaliningrad region. The living room and kitchen share a vaulted ceiling, while the other rooms sit below an unheated attic. The roof sections show how the two parts fit together.
+[Русский](README.md) · **English**
 
-[Open the 3D model](https://sotkai.github.io/house-13x9-cis/) · [Download the model (.zip)](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip) · [Русская версия](README.md)
+I built this model of a single-storey house in the Kaliningrad region to work through the floor plan, utilities and cost estimate together. Follow a heating loop on the plan or lift the roof in 3D to see how the rafters span the vaulted kitchen and living room.
+
+**[Open the 3D model](https://sotkai.github.io/house-13x9-cis/)** · [Download for offline use](https://github.com/sotkai/house-13x9-cis/archive/refs/heads/main.zip)
+
+## Getting started
+
+The controls are in Russian. Choose **Стройка за минуту** to watch the build from the foundation up, or **Прогулка по дому** to walk through the rooms. Reopen the guide under **Разделы → С чего начать**.
 
 ## Inside the model
 
@@ -26,11 +32,9 @@ All ten loops are shown from above. Follow the pipes from the boiler room throug
 
 The yellow rafter sits on the south slope at the west gable. Its cut sheet shows a 5,640 mm blank, a 68° end cut measured from the edge, and a 160 mm seat cut where it rests on the wall plate.
 
-## Open the model
+## Offline use
 
-On the start screen, choose **Стройка за минуту** to watch the entire build or **Прогулка по дому** to walk in from the porch. Use the browser’s Back and Forward buttons to move between drawings you have opened. To return to the guide, choose **Разделы → С чего начать**.
-
-Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. The interface is in Russian. If WebGL is unavailable, the drawings and cost estimate remain accessible.
+Extract the ZIP and open `index.html` in your browser. The model, fonts and drawings are bundled in that file and work offline. If WebGL is unavailable, the drawings and cost estimate remain accessible.
 
 ## Find your way around
 
@@ -42,12 +46,28 @@ Extract the ZIP and open `index.html` in your browser. The model, fonts and draw
 | **План работ** | Follow the construction schedule, material purchases and deliveries. |
 | **Разделы → Комплект на печать** | Print a set of A3 drawings. |
 
+To move your settings and expenses to another device, choose **Разделы → Сохранить проект в файл**. The estimate can also be exported as CSV.
+
+## House specifications
+
+The footprint includes a kitchen and living room, three other rooms, two bathrooms, a utility room, an entrance hall, a corridor and a dressing room. I chose a 22° gable roof, hydronic underfloor heating, an electric boiler, heat recovery ventilation and a 15 kW three-phase supply.
+
 The 13 × 9 m dimensions are measured at the outer edges of the foundation. The resulting 117 m² is the foundation footprint. The model uses 300 mm D500 masonry blocks for the exterior walls and precast concrete blocks for the strip foundation.
 
 ## Before building
 
-This version of the model is intended for planning. Construction requires working drawings and site-specific checks of the ground, foundation, loads and building services. Some details are still unresolved, including two lintels that overlap where load-bearing walls meet. The estimate and schedule are approximate.
+I use the model for planning and preliminary estimates. Construction requires working drawings and site-specific checks of the ground, foundation, loads and building services. Some details are still unresolved, including two lintels that overlap where load-bearing walls meet. The estimate and schedule are approximate.
 
 ## Source and licences
 
-Run `python3 v18/build.py` to build `v18/dom-13x9.html` and the test page. The downloadable `index.html` is updated separately. The project code has no licence specified yet. Licence texts for Three.js, Golos Text and Jura are in the [third-party notices](licenses/README.md).
+I maintain the geometry and calculations in `v18/engine.js` and the interface in `v18/page.tpl.html`. From the repository root I run
+
+```sh
+python3 v18/build.py
+node --check v18/engine.js
+node v18/prop_engine.js
+```
+
+The build writes `v18/dom-13x9.html` and `v18/test/index.html`. I update the root `index.html` separately. The browser tests use Playwright and Chromium. Some expect `python3 -m http.server 8772 --directory v18/test`.
+
+The project code has no licence specified yet. Licence texts for Three.js, Golos Text and Jura are in the [third-party notices](licenses/README.md).
