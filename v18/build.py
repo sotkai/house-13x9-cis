@@ -18,7 +18,7 @@ out = out.replace(cdn, '<script id="three-r128">\n' + three.strip() + '\n</scrip
 cover = (base.parent / 'assets' / 'house-exterior.webp').read_bytes()
 assert out.count('__GUIDE_HOUSE__') == 1
 out = out.replace('__GUIDE_HOUSE__', 'data:image/webp;base64,' + base64.b64encode(cover).decode('ascii'))
-notices = ('licenses/Three-MIT.txt', 'licenses/Golos-Text-OFL.txt', 'licenses/Jura-OFL.txt')
+notices = ('LICENSE', 'licenses/Three-MIT.txt', 'licenses/Golos-Text-OFL.txt', 'licenses/Jura-OFL.txt')
 terms = '\n\n'.join((base.parent / name).read_text(encoding='utf-8').strip() for name in notices)
 assert '</script' not in terms.lower()
 out = '<script type="text/plain" id="licence-text">\n' + terms + '\n</script>\n' + out

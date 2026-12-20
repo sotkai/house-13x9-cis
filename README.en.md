@@ -70,4 +70,4 @@ node v18/prop_engine.js
 
 The build writes `v18/dom-13x9.html` and `v18/test/index.html`. I update the root `index.html` separately. The browser tests use Playwright and Chromium. Some expect `python3 -m http.server 8772 --directory v18/test`.
 
-The project code has no licence specified yet. Licence texts for Three.js, Golos Text and Jura are in the [third-party notices](licenses/README.md).
+I allow personal, non-commercial use, private changes and printing. Redistribution and commercial use require my written permission. [Model terms](LICENSE) · [Three.js and fonts](licenses/README.md)
